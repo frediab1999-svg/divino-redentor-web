@@ -1126,6 +1126,36 @@ export const EVENTS: ChurchEvent[] = [
       "Reunión ordinaria del Consistorio para el gobierno y cuidado pastoral de la iglesia.",
     category: "reunion",
   },
+  {
+    id: "bautismo-2026-10",
+    title: "Bautismo",
+    date: "2026-10-18",
+    time: "18:00",
+    location: "Divino Redentor",
+    description:
+      "Celebramos el sacramento del bautismo durante el culto dominical. Acompáñanos a dar gracias a Dios.",
+    category: "culto",
+  },
+  {
+    id: "recepcion-tekanto-2026-10",
+    title: "Recepción hnos. Tekantó",
+    date: "2026-10-25",
+    time: "18:00",
+    location: "Divino Redentor",
+    description:
+      "Recibimos a los hermanos de Tekantó para compartir juntos la adoración y la comunión fraterna.",
+    category: "especial",
+  },
+  {
+    id: "reunion-consistorio-2026-10",
+    title: "Reunión de Consistorio",
+    date: "2026-10-26",
+    time: "20:00",
+    location: "Divino Redentor",
+    description:
+      "Reunión ordinaria del Consistorio para el gobierno y cuidado pastoral de la iglesia.",
+    category: "reunion",
+  },
 ];
 
 // ─── GALERÍA ──────────────────────────────────────────────────────────────────
