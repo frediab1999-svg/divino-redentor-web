@@ -14,7 +14,7 @@ Listas de verificación rápidas. Úsalas antes de cada acción importante.
 
 ## ✅ Antes de subir a GitHub
 
-- [ ] Estás en la rama que corresponde al cambio (`develop` o una `feat/*`; `main` solo para lo aprobado).
+- [ ] Estás en la rama que corresponde al cambio (una `feat/*` o `fix/*` creada desde `main`; a `main` solo entra lo aprobado).
 - [ ] Revisaste el diff (`git diff`, `git diff --staged`).
 - [ ] No hay secretos, números privados ni datos reales que no deban publicarse.
 - [ ] La privacidad de las personas está respetada (`role-only` / `hidden` donde corresponde).
@@ -25,7 +25,8 @@ Listas de verificación rápidas. Úsalas antes de cada acción importante.
 - [ ] Sé en qué sección del archivo voy a editar (estadísticas, eventos, liderazgo…).
 - [ ] Respeto la estructura: comas, llaves y comillas balanceadas.
 - [ ] Los valores de `organization` coinciden con el `label` en `ORGS` o el `orgKey` en `MINISTRIES`.
-- [ ] Las fechas de eventos usan el formato `AAAA-MM-DD`.
+- [ ] Las fechas de eventos usan el formato `AAAA-MM-DD` y las horas `HH:MM` en 24h (`"18:00"`, no `"6:00 PM"`).
+- [ ] Los títulos de eventos van sin emojis y cada evento tiene `description`.
 - [ ] Las personas que no autorizaron su nombre usan `visibility: "role-only"` o `"hidden"`.
 - [ ] Tras editar, revisé la sección en `npm run dev`.
 
@@ -34,7 +35,7 @@ Listas de verificación rápidas. Úsalas antes de cada acción importante.
 - [ ] La imagen está optimizada (WebP o JPG comprimido, < ~300 KB).
 - [ ] El ancho es razonable (≤ 1600 px para galería/hero).
 - [ ] El nombre del archivo es descriptivo, en minúsculas y sin espacios ni acentos.
-- [ ] La imagen está en la subcarpeta correcta de `src/assets/`.
+- [ ] La imagen está en la carpeta correcta: `public/gallery/` (galería), `public/events/` (banners de eventos, 1200 × 525 px), `public/people/` (personas). Solo logo y hero van en `src/assets/`.
 - [ ] Tengo **consentimiento** para publicar fotos de personas (especial cuidado con menores).
 - [ ] El `alt` describe la foto de forma útil.
 
@@ -48,6 +49,6 @@ Listas de verificación rápidas. Úsalas antes de cada acción importante.
 - [ ] Probé el resultado con `npm run dev` (o `npm run preview`), **en escritorio y en móvil**.
 - [ ] WhatsApp, Facebook, Instagram y el enlace de Google Maps son los reales.
 - [ ] La privacidad de las personas está respetada (`role-only` / `hidden`).
-- [ ] Estoy autenticado en Cloudflare (`npx wrangler login`).
-- [ ] Tras desplegar, abrí el sitio y revisé la sección que cambié.
+- [ ] Estoy autenticado en Cloudflare. Si el deploy dice "Failed to fetch auth token", la sesión venció: `npx wrangler login` y repetir.
+- [ ] Tras desplegar, abrí **https://iglesiadivinoredentorkimbila.com/** y revisé la sección que cambié (Ctrl + Shift + R si ves la versión vieja).
 - [ ] Si algo falla, sé cómo volver atrás: `npx wrangler rollback`.

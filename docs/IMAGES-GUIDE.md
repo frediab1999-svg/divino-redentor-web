@@ -8,7 +8,9 @@ Hay **dos ubicaciones** según el uso:
 
 ```
 public/
-└── gallery/            # Fotos de la GALERÍA → se enlazan con /gallery/archivo.jpg
+├── gallery/            # Fotos de la GALERÍA → se enlazan con /gallery/archivo.jpg
+├── events/             # BANNERS de eventos → se enlazan con /events/archivo.jpg
+└── people/             # Fotos de PERSONAS → se enlazan con /people/archivo.jpg
 
 src/assets/
 ├── logo-edr.png        # Logo de la iglesia (import)
@@ -19,7 +21,7 @@ src/assets/
 - **Galería → `public/gallery/`**: es la forma más sencilla. Dejas el archivo en esa carpeta y en `GALLERY_PHOTOS` (dentro de `src/data/church.ts`) pones la ruta `/gallery/nombre-archivo`. No hay que escribir `import`.
 - **Logo y hero → `src/assets/`**: se **importan** en el código (ej. `import heroCross from "@/assets/hero/hero-cross.jpg"`) y Vite los optimiza y versiona automáticamente.
 
-> Regla práctica: fotos de galería → `public/gallery/`; imágenes fijas del diseño (logo, hero) → `src/assets/` con `import`.
+> Regla práctica: fotos de contenido (galería, eventos, personas) → `public/...`; imágenes fijas del diseño (logo, hero) → `src/assets/` con `import`.
 
 ## Cómo nombrar los archivos
 
@@ -81,6 +83,36 @@ Imágenes ligeras = sitio más rápido, mejor experiencia y menor costo de ancho
 - El `id` debe ser único (`g1`, `g2`, …).
 - La `category` coloca la foto en los filtros: `culto`, `celebracion`, `comunidad`, `jovenes`, `ninos`.
 - Mientras un elemento tenga `src: ""`, el sitio muestra un **placeholder visual** en su lugar (comportamiento intencional).
+
+## Banners de eventos
+
+Un evento de `EVENTS` puede llevar una foto como banner en el campo `image`. Con imagen, la tarjeta pone la foto arriba y la fecha como un sello blanco sobre ella. Sin imagen, se ve como siempre.
+
+1. Consigue la foto (ver "De dónde sacar las fotos" abajo).
+2. Prepárala en **1200 × 525 px** (proporción 16:7, la misma del banner), JPG, idealmente **< 150 KB**.
+3. Guárdala en `public/events/` con un nombre corto: `bautismo.jpg`, `recepcion.jpg`, `consistorio.jpg`.
+4. En `church.ts`, dentro del evento, agrega `image: "/events/bautismo.jpg"`.
+
+**No hace falta editar la foto para que combine con el sitio.** La tarjeta le aplica sola un velo navy suave abajo y le baja un poco la saturación. Eso la integra con la paleta y le da contraste al sello de la fecha. El banner es decorativo (`alt=""`), porque el título del evento ya dice qué es.
+
+### De dónde sacar las fotos
+
+- **Fotos propias de la iglesia** (lo más auténtico). Si aparecen personas, pide su permiso, sobre todo si hay menores.
+- **[Unsplash](https://unsplash.com)**: fotos libres de uso, sin obligación de dar crédito. Evita las marcadas como **Unsplash+**, que son de pago. Para bajarla ya recortada al tamaño del banner, toma el identificador `photo-…` de la imagen y usa:
+
+  ```
+  https://images.unsplash.com/photo-XXXXXXXX?w=1200&h=525&fit=crop&q=72&fm=jpg
+  ```
+
+Criterios que funcionaron (octubre 2026): imágenes en tonos **fríos o azules**, que combinan con el navy. También funcionan escenas sencillas: agua para el bautismo, un abrazo para una recepción, una mesa con personas para una reunión. Fotos usadas hoy:
+
+| Archivo | Evento | Foto de Unsplash |
+|---|---|---|
+| `bautismo.jpg` | Bautismo | `photo-1735754334934-ebf19271f2b4`, gota de agua sobre agua azul |
+| `recepcion.jpg` | Recepción hnos. Tekantó | `photo-1570884148924-54f2e9def21c`, dos hermanos abrazándose |
+| `consistorio.jpg` | Reunión de Consistorio | `photo-1517048676732-d65bc937f952`, personas reunidas en una mesa |
+
+> Las fotos se pueden **reutilizar**: la próxima Reunión de Consistorio puede usar otra vez `/events/consistorio.jpg`.
 
 ## Agregar / cambiar la imagen del hero
 

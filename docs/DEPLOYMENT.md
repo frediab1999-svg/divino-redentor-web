@@ -4,7 +4,10 @@ Cómo se construye y se despliega el sitio en Cloudflare Workers.
 
 > [!IMPORTANT]
 > **El sitio ya está publicado y en línea:**
-> https://tanstack-start-app.el-divino-redentor-kimbila.workers.dev
+> - Dominio oficial: **https://iglesiadivinoredentorkimbila.com/**
+> - Dirección técnica del mismo Worker: https://tanstack-start-app.el-divino-redentor-kimbila.workers.dev
+>
+> Las dos sirven **el mismo Worker** (`tanstack-start-app`): un solo `wrangler deploy` actualiza ambas.
 >
 > Se despliega desde la rama `main`. Cada `npx wrangler deploy` **reemplaza la versión en vivo**, así que solo se ejecuta cuando el cambio está revisado y aprobado.
 
@@ -17,7 +20,13 @@ npm run build              # 2. compilar
 npx wrangler deploy        # 3. publicar
 ```
 
-Al terminar, Wrangler imprime la URL y el *Version ID*. Abre el sitio y revisa la sección que cambiaste.
+Al terminar, Wrangler imprime la URL `workers.dev` y el *Version ID*. No menciona el dominio, pero también queda actualizado. Abre **https://iglesiadivinoredentorkimbila.com/** y revisa la sección que cambiaste. Si ves la versión anterior, recarga con **Ctrl + Shift + R**.
+
+Para comprobarlo desde la terminal (ejemplo con un evento nuevo):
+
+```bash
+curl -s https://iglesiadivinoredentorkimbila.com/ | grep -a -o "Título del evento"
+```
 
 ### Si algo sale mal: volver a la versión anterior
 
@@ -44,14 +53,25 @@ npm install         # Instalar dependencias
 npm run dev         # Desarrollo local
 npm run lint        # Revisar el código
 npm run build       # Build de producción (genera el bundle del Worker)
-npx wrangler deploy # Desplegar a Cloudflare (solo cuando se decida)
+npx wrangler deploy # Publicar en Cloudflare (solo desde main y con el cambio aprobado)
 ```
 
-> La primera vez que uses Wrangler necesitarás autenticarte con tu cuenta de Cloudflare:
+> La primera vez que uses Wrangler necesitarás autenticarte con la cuenta de Cloudflare de la iglesia:
 > ```bash
 > npx wrangler login
 > ```
-> (En esta sesión de terminal puedes escribir `! npx wrangler login` para ejecutarlo tú directamente.)
+> (En Claude Code puedes escribir `! npx wrangler login` para ejecutarlo tú directamente.)
+
+### Si el deploy falla con "Failed to fetch auth token"
+
+La sesión de Cloudflare **vence** después de un tiempo sin usarse. El error se ve así:
+
+```
+X [ERROR] Failed to fetch auth token: 400 Bad Request
+X [ERROR] In a non-interactive environment, it's necessary to set a CLOUDFLARE_API_TOKEN ...
+```
+
+No es un problema del código. La solución es correr `npx wrangler login`, aceptar en el navegador (**Allow**) y repetir `npx wrangler deploy`.
 
 ## Qué revisar antes de desplegar
 
@@ -75,12 +95,16 @@ npx wrangler deploy # Desplegar a Cloudflare (solo cuando se decida)
 - **Variables de entorno y secretos**: no se ponen en el código. En local van en `.dev.vars` (ignorado por Git); en producción se configuran con `npx wrangler secret put <NOMBRE>` o en el panel de Cloudflare.
 - **Logs**: tras desplegar puedes ver la actividad con `npx wrangler tail`.
 
-## Cuando se agregue un dominio
+## Dominio propio
+
+El dominio **iglesiadivinoredentorkimbila.com** ya está conectado al Worker desde el panel de Cloudflare (Custom Domain). Esa conexión **no** vive en `wrangler.jsonc`, así que no hay que tocar nada del código para mantenerla.
+
+Si algún día se cambia o se agrega otro dominio:
 
 1. En el panel de Cloudflare, agrega el dominio (o usa uno ya gestionado por Cloudflare).
 2. Asocia el Worker al dominio mediante una **ruta personalizada (Custom Domain / Route)** en la configuración del Worker.
 3. Verifica que el DNS apunte a Cloudflare (los registros se gestionan desde el mismo panel).
-4. Prueba el dominio una vez propagado.
+4. Prueba el dominio una vez propagado y actualiza la URL en `README.md`, este documento y `CLAUDE.md`.
 
 ## Si el SSL tarda en activarse
 
@@ -94,4 +118,4 @@ Es normal que el certificado SSL/TLS tarde un poco tras agregar un dominio:
 
 ## Recordatorio final
 
-Mientras no se decida oficialmente publicar, **no ejecutes `npx wrangler deploy`** desde este repositorio. Primero se completa el sitio, se valida y se fusiona a `main` (ver [WORKFLOW.md](WORKFLOW.md)).
+Despliega **solo desde `main`** y solo cuando el cambio esté revisado en local y aprobado. Cada deploy reemplaza lo que ven los visitantes (ver [WORKFLOW.md](WORKFLOW.md) y [CHECKLIST.md](CHECKLIST.md)).

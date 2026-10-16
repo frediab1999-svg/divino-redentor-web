@@ -334,8 +334,30 @@ Arreglo `EVENTS`. El sitio decide automáticamente si un evento es "próximo" o 
 | `location` | Opcional. |
 | `category` | Una de: `culto`, `reunion`, `juvenil`, `femenil`, `formacion`, `especial`, `aniversario`. |
 | `featured` | Opcional. `true` lo resalta. |
+| `image` | Opcional. Ruta de un banner, ej. `"/events/bautismo.jpg"` (el archivo vive en `public/events/`). Con imagen, la tarjeta cambia de forma: la foto va arriba y la fecha aparece como sello sobre ella. Sin imagen, la tarjeta se ve como siempre. |
 
-**Para agregar un evento**, copia un bloque completo, dale un `id` único y ajusta los campos. Los eventos cuya fecha ya pasó se mueven solos a "pasados".
+**Para agregar un evento**, copia un bloque completo, dale un `id` único y ajusta los campos. Los eventos cuya fecha ya pasó se mueven solos a "pasados". Ejemplo real (octubre 2026):
+
+```ts
+{
+  id: "bautismo-2026-10",
+  title: "Bautismo",
+  date: "2026-10-18",
+  time: "18:00",
+  location: "Divino Redentor",
+  image: "/events/bautismo.jpg",
+  description:
+    "Celebramos el sacramento del bautismo durante el culto dominical. Acompáñanos a dar gracias a Dios.",
+  category: "culto",
+},
+```
+
+Consejos para que se vea bien:
+
+- **Títulos sin emojis.** Ningún evento los usa; romperían la armonía de las tarjetas.
+- **`description` es obligatoria**: una o dos frases que inviten a asistir.
+- **`id`** con el formato `nombre-AAAA-MM` (ej. `reunion-consistorio-2026-10`) para no repetir ids cuando un evento se repite cada mes.
+- Para el banner, ver [IMAGES-GUIDE.md → Banners de eventos](IMAGES-GUIDE.md#banners-de-eventos).
 
 ---
 

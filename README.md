@@ -2,7 +2,9 @@
 
 Landing page institucional de la **Iglesia Nacional Presbiteriana El Divino Redentor**, ubicada en Kimbilá, Izamal, Yucatán, México.
 
-🌐 **Sitio en línea:** https://tanstack-start-app.el-divino-redentor-kimbila.workers.dev
+🌐 **Sitio oficial:** https://iglesiadivinoredentorkimbila.com/
+
+(Dirección técnica del mismo Worker: https://tanstack-start-app.el-divino-redentor-kimbila.workers.dev — muestra exactamente lo mismo.)
 
 ## ¿Qué es este proyecto?
 
@@ -36,7 +38,8 @@ El sitio está pensado para ser fácil de mantener: **todo el contenido vive en 
 ```
 .
 ├── public/
-│   └── gallery/           # Fotos de la galería (se enlazan como /gallery/...)
+│   ├── gallery/           # Fotos de la galería (se enlazan como /gallery/...)
+│   └── events/            # Banners de eventos (se enlazan como /events/...)
 ├── src/
 │   ├── assets/            # Imágenes estáticas del diseño (logo, hero) — vía import
 │   ├── components/
@@ -65,8 +68,9 @@ El sitio está pensado para ser fácil de mantener: **todo el contenido vive en 
 | [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) | Cómo editar textos, eventos, liderazgo, ministerios y horarios |
 | [docs/IMAGES-GUIDE.md](docs/IMAGES-GUIDE.md) | Cómo agregar y optimizar fotos correctamente |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | Flujo de trabajo con Git (ramas, commits, pull requests) |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Cómo construir y desplegar en Cloudflare (cuando se decida) |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Cómo publicar actualizaciones en Cloudflare y volver atrás |
 | [docs/CHECKLIST.md](docs/CHECKLIST.md) | Listas de verificación antes de commitear, subir o desplegar |
+| [docs/CHANGELOG.md](docs/CHANGELOG.md) | Historial de cambios y pendientes para mejoras futuras |
 
 ## Requisitos previos
 
@@ -95,13 +99,14 @@ Para desarrollo del día a día basta con `npm run dev`. Antes de subir cambios,
 
 > [!IMPORTANT]
 > - **`main`** es la rama **oficial y publicada**: lo que está aquí es lo que ven los visitantes. Se despliega desde ella.
-> - **`develop`** y las ramas `feat/*` son para trabajar. Se fusionan a `main` cuando el cambio está revisado.
+> - Cada cambio se hace en una rama **`feat/*`** o **`fix/*`** creada desde `main`, se revisa en local y se fusiona a `main` cuando está aprobado.
+> - **`develop`** ya no se usa (quedó atrás de `main`); no trabajes sobre ella sin ponerla al día primero.
 >
 > Ver [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
 ## Despliegue (resumen)
 
-El sitio está publicado en **Cloudflare Workers**. Para subir una actualización, desde `main`:
+El sitio está publicado en **Cloudflare Workers** y se ve en **https://iglesiadivinoredentorkimbila.com/**. Para subir una actualización, desde `main`:
 
 ```bash
 npm run lint && npm run build

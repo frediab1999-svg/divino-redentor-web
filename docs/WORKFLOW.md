@@ -6,11 +6,11 @@ Cómo trabajar de forma ordenada en este repositorio: ramas, commits, validació
 
 | Rama | Propósito | Estado |
 |------|-----------|--------|
-| **`main`** | Versión **oficial** del proyecto completo. | Reservada para cuando el sitio esté terminado y aprobado. **Todavía no es la versión oficial.** |
-| **`develop`** | Rama de **trabajo actual**. Aquí se integra todo mientras el sitio sigue en preparación. | Activa. Es la rama a la que se sube hoy. |
-| **`feature/*`** | Ramas temporales para cambios grandes o arriesgados. | Se crean desde `develop` y se fusionan de vuelta a `develop`. |
+| **`main`** | Versión **oficial y publicada**: es lo que se ve en https://iglesiadivinoredentorkimbila.com/. | Activa. El despliegue sale siempre de aquí. |
+| **`feat/*`** / **`fix/*`** | Una rama por cambio (ej. `feat/eventos-octubre`). | Se crean desde `main`, se revisan en local y se fusionan a `main` al aprobarse. |
+| **`develop`** | Rama de trabajo de la etapa de preparación. | **En desuso**: quedó atrás de `main`. Si se retoma, primero ponerla al día (`git switch develop && git merge main`). |
 
-> Mientras el proyecto esté en preparación, el trabajo del día a día ocurre en **`develop`**. `main` solo recibe contenido vía Pull Request cuando se decida publicar oficialmente.
+> El sitio ya está publicado: el día a día es **rama `feat/*` desde `main` → revisar en local → fusionar a `main` → desplegar**.
 
 ## Primera vez: inicializar y subir
 
@@ -21,27 +21,28 @@ git init
 git add .
 git commit -m "chore: estructura inicial y documentación del proyecto"
 
-# Crear la rama develop y subirla
-git branch -M develop
+# Subir la rama principal
+git branch -M main
 git remote add origin <URL-del-repo-en-GitHub>
-git push -u origin develop
+git push -u origin main
 ```
 
 > Verifica que `.gitignore` esté funcionando: `node_modules`, `dist`, `.wrangler` y archivos `.env` **no** deben aparecer en `git status`.
 
-## Cuándo crear una rama feature
+## Crear una rama para cada cambio
 
-Para cambios pequeños (corregir un texto, agregar un evento) puedes trabajar directamente en `develop`.
-
-Crea una rama `feature/*` cuando el cambio sea **grande o pueda romper algo**: rediseñar una sección, agregar la galería de fotos, cambiar componentes.
+Incluso un cambio pequeño, como agregar eventos, va en su propia rama. Así se puede revisar en local sin tocar lo publicado:
 
 ```bash
-git switch -c feature/galeria-fotos     # parte de develop
+git switch main
+git switch -c feat/eventos-noviembre    # parte de main
+npm run dev                             # revisar en http://localhost:8080
 # ...trabajas y haces commits...
-git push -u origin feature/galeria-fotos
 ```
 
-Nombres sugeridos: `feature/galeria-fotos`, `feature/eventos-2026`, `fix/horario-juvenil`.
+Nombres sugeridos: `feat/eventos-noviembre`, `feat/galeria-fotos`, `fix/horario-juvenil`.
+
+**Un commit por pieza visual.** Si un cambio tiene partes que se podrían querer deshacer por separado (ej. agregar eventos y, aparte, ponerles banner), cada una va en su propio commit. Así, con `git revert <commit>`, se quita solo la parte que no gustó.
 
 ## Commits claros
 
@@ -79,6 +80,14 @@ npm run build
 
 Solo después de que ambos pasen, sube los cambios. (Lista completa en [CHECKLIST.md](CHECKLIST.md).)
 
+> [!NOTE]
+> **En Windows, `npm run lint` muestra cientos de errores `prettier/prettier` "Delete ␍"** en todos los archivos, incluso en los que no tocaste. No son errores reales: Git guarda los archivos con saltos de línea de Windows (CRLF) y Prettier espera LF. **No corras `npm run format` para "arreglarlo"**, porque genera un diff gigante sin sentido. Para validar de verdad:
+>
+> ```bash
+> npm run build                                        # compila: si falla, hay un error real
+> npx prettier --check --end-of-line auto <archivos>   # formato de lo que tocaste
+> ```
+
 ## Cómo revisar cambios antes de aceptar
 
 Antes de commitear, revisa qué vas a incluir:
@@ -93,24 +102,27 @@ git diff --staged # qué cambió en lo que ya agregaste con git add
 - Revisa que los cambios de contenido respeten la **privacidad de las personas** (ver [CONTENT-GUIDE.md](CONTENT-GUIDE.md)).
 - Si usas Pull Requests, revisa el diff completo en GitHub antes de fusionar.
 
-## Publicar: Pull Request de `develop` a `main`
+## Publicar: de la rama a `main` y al sitio
 
-Cuando el sitio esté completo, validado y se decida que es la **versión oficial**:
+Cuando el cambio se revisó en local y está aprobado:
 
-1. Asegúrate de que `develop` pasa `lint` y `build`.
-2. En GitHub, abre un **Pull Request de `develop` → `main`**.
-3. Revisa el diff completo (todo lo que entrará a `main`).
-4. Fusiona el PR.
-5. `main` queda como la versión oficial. El despliegue (si se decide) parte de ahí — ver [DEPLOYMENT.md](DEPLOYMENT.md).
+```bash
+git switch main
+git merge --no-ff feat/eventos-noviembre   # deja el "Merge branch ..." en el historial
+npm run build                              # validar otra vez ya en main
+git push origin main                       # respaldo en GitHub
+npx wrangler deploy                        # publicar (ver DEPLOYMENT.md)
+```
 
-> No se hace `push` directo a `main`. Todo entra por Pull Request, para que siempre haya una revisión.
+Después, abre https://iglesiadivinoredentorkimbila.com/ y revisa el cambio. Si algo salió mal, se vuelve atrás con `npx wrangler rollback` (ver [DEPLOYMENT.md](DEPLOYMENT.md)).
+
+> Si se trabaja con varias personas, se puede usar un Pull Request en GitHub (`feat/*` → `main`) en lugar del `merge` local, para que otro revise el diff antes de fusionar.
 
 ## Resumen visual
 
 ```
-feature/* ──(PR / merge)──▶ develop ──(PR cuando sea oficial)──▶ main
-   │                           │                                   │
-trabajo arriesgado       trabajo actual                  versión oficial
-                         (lint + build                  (futuro deploy)
-                          antes de subir)
+feat/* ──(revisar en local, aprobar)──▶ main ──(wrangler deploy)──▶ iglesiadivinoredentorkimbila.com
+  │                                      │
+un cambio, commits separados       versión oficial
+(npm run dev para verlo)           (build + push antes de desplegar)
 ```

@@ -72,7 +72,7 @@ El modelo crece sin reescrituras:
 
 - **Nuevas personas** → añadir objetos a `PEOPLE`.
 - **Nuevos ministerios / organizaciones** → añadir a `MINISTRIES` / `ORGS`.
-- **Nuevos eventos** → añadir a `EVENTS`; el sitio los clasifica solo en "próximos" o "pasados" según la fecha.
+- **Nuevos eventos** → añadir a `EVENTS`; el sitio los clasifica solo en "próximos" o "pasados" según la fecha. Si traen `image` (archivo en `public/events/`), se muestran con banner.
 - **Nuevas fotos** → dejarlas en `public/gallery/` y añadir la ruta `/gallery/...` a `GALLERY_PHOTOS`.
 
 Si en el futuro hubiera mucho contenido o muchas imágenes, el diseño permite migrar los datos a un CMS o las fotos a almacenamiento externo (ver [IMAGES-GUIDE.md](IMAGES-GUIDE.md)) sin rediseñar los componentes.
@@ -163,9 +163,11 @@ La sección Eventos distingue dos clases de información que **no se mezclan**:
 | | Qué responde | Dónde vive | Cómo se ve |
 |---|---|---|---|
 | **Recurrente** (`SCHEDULE`, `CHOIR_REHEARSALS`) | "¿Cuándo puedo venir?" | Franja `WeeklyRhythm` + tarjeta de Contacto | Franja azul (`bg-primary`) a todo lo ancho, sin marcos de tarjeta |
-| **Datado** (`EVENTS`) | "¿Qué pasa pronto?" | Tarjetas de `EventsSection` | Fondo claro, tarjeta con bloque de calendario y estado |
+| **Datado** (`EVENTS`) | "¿Qué pasa pronto?" | Tarjetas de `EventsSection` | Fondo claro, tarjeta con bloque de calendario y estado. Si el evento trae `image`, la tarjeta pasa a la variante `BannerEventCard`: foto arriba con velo navy y la fecha como sello |
 
 El cambio de fondo es lo que los separa: un culto semanal no tiene fecha única, así que no puede compartir el componente `EventCard`, que se apoya en `date` para ordenar, clasificar y mostrar el estado. Por eso el ritmo semanal se resuelve con una pieza propia, deliberadamente más pequeña y de encabezado menor, para no competir con el título "Eventos especiales".
+
+El banner de evento es **opcional por evento** y no cambia la lógica: `EventCard` decide la variante según si existe `image`, y ambas variantes comparten `EventMeta` (estado + categoría). El velo navy y la saturación reducida se aplican en el componente, no en la foto, para que cualquier imagen nueva combine sin editarla. Se probaron antes ilustraciones SVG propias y se descartaron a favor de fotos reales.
 
 ### 11. Modales apilados y botón "Atrás"
 

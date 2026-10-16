@@ -1,0 +1,58 @@
+# Historial de cambios
+
+Qué se ha hecho en el sitio, cuándo y por qué, más lo que queda pendiente. Lo más reciente va arriba.
+El detalle técnico de cada cambio está en `git log`.
+
+---
+
+## Pendientes y mejoras futuras
+
+| Tema | Estado | Notas |
+|------|--------|-------|
+| **Eventos de noviembre** | Por agregar | Mismo proceso que octubre: rama `feat/eventos-noviembre`, datos en `EVENTS`, banner opcional en `public/events/`. Los banners de octubre se pueden reutilizar (ej. `consistorio.jpg`). |
+| **Versión en inglés** | Pausada desde 2026-09-06 | Para visitantes de Estados Unidos que llegan al pueblo. Diagnóstico hecho, sin código todavía. Plan de 4 fases: 1) preparar los datos (día como número, horas en 24h, locale variable, plurales con `Intl.PluralRules`); 2) extraer ~144 textos de interfaz a un diccionario propio, sin librerías nuevas; 3) ruta `/en` con selector en el Navbar y `hreflang`; 4) traducir primero lo esencial (horarios, ubicación, contacto). Historia y testimonios, después y por alguien bilingüe de la congregación. Falta decidir el alcance y qué nombres se quedan en español (Consistorio, EFC, coros). |
+| **Rama `develop`** | En desuso | Quedó atrás de `main`. Si se retoma: `git switch develop && git merge main`. Si no, se puede borrar. |
+| **Fotos reales en los banners** | Opcional | Los banners de eventos usan fotos de Unsplash. Si la iglesia tiene fotos propias (con permiso de quienes aparecen), basta con reemplazar el archivo en `public/events/`. |
+
+---
+
+## 2026-10-15 — Eventos de octubre con banner · documentación al día
+
+- **Eventos nuevos:** Bautismo (dom 18 oct, 6 pm), Recepción hnos. Tekantó (dom 25 oct, 6 pm) y Reunión de Consistorio (lun 26 oct, 8 pm).
+- **Banner en las tarjetas de evento:** si el evento trae `image`, la foto va arriba con la fecha como sello. Lleva un velo navy suave y saturación reducida para que combine con el sitio. Los eventos sin imagen se ven igual que antes.
+  - Primero se probaron ilustraciones SVG propias (gota, personas, mesa redonda). Se descartaron en favor de fotos reales de Unsplash.
+  - La primera foto del bautismo (un bebé recibiendo agua) se cambió por una gota de agua sobre agua azul.
+- **Publicado** en el dominio oficial https://iglesiadivinoredentorkimbila.com/.
+- **Documentación:** dominio oficial, qué hacer cuando vence la sesión de Cloudflare, guía de banners de eventos, flujo real de ramas (`feat/*` → `main`), aviso del lint con CRLF en Windows y este historial.
+
+## 2026-09-06 — "Nuestra semana", Instagram y publicación
+
+- **Franja navy "Nuestra semana"** al inicio de Eventos: los 5 cultos en columnas y el día en curso marcado. Separa lo semanal de los eventos con fecha.
+- **Horarios agrupados por día** en Contacto. Los ensayos de coro van solo ahí (decisión: la franja responde "¿cuándo puedo visitar?").
+- **Instagram** en Contacto y en el pie de página.
+- **Ministerios:** la X dentro de un subgrupo regresa al selector en vez de cerrar todo.
+- **El sitio se publicó** en Cloudflare Workers por primera vez.
+
+## 2026-08-29 — Ministerios, eventos y testimonios
+
+- Grupo de Alabanza y Equipo de Audio.
+- Ajustes de eventos y testimonios.
+- El contador de ministerios muestra 4.
+
+## 2026-08-20 — Escudo e historia
+
+- Escudo oficial de la INPM en el hero.
+- Historia de los inicios de la congregación.
+- Horario de la noche de oración.
+
+## 2026-07-14 / 15 — Contenido real y móvil
+
+- Contenido real de la iglesia, galería con fotos y navegación de modales con el botón "Atrás".
+- Ministerios agrupados (Música y Logística), ajustes de cargos de liderazgo y campos.
+- Junta de Diáconos y corrección de personas duplicadas.
+- Arreglos de diseño en móvil (sin scroll horizontal en el hero, tarjetas y paneles).
+- Culto dominical a las 6:00 PM.
+
+## 2026-05-30 — Inicio
+
+- Estructura inicial del proyecto y documentación (`docs/`).

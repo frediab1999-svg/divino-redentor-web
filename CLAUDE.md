@@ -42,7 +42,7 @@ Todos los datos de la iglesia viven aquí. Para actualizar cualquier informació
 | `PEOPLE` | `Person[]` | Todos los miembros con roles |
 | `ORGS` | `OrgConfig[]` | Organizaciones (Consistorio, Diaconado, EFC, Femenil, Juvenil) |
 | `MINISTRIES` | `Ministry[]` | Ministerios de servicio |
-| `EVENTS` | `ChurchEvent[]` | Eventos con fecha, hora y categoría |
+| `EVENTS` | `ChurchEvent[]` | Eventos con fecha, hora (24h) y categoría; `image` opcional = banner (`/events/...`, archivo en `public/events/`) |
 | `SCHEDULE` | array | Horarios semanales de culto (`short` = nombre corto para la franja "Nuestra semana") |
 | `CHOIR_REHEARSALS` | array | Ensayos de los coros (solo se muestran en Contacto) |
 | `MINISTRY_GROUPS` | `MinistryGroup[]` | Agrupación visual de los ministerios: "Música" y "Logística" |
@@ -93,7 +93,7 @@ Opcionales de `OrgConfig`: `bibleRefs` (base bíblica bajo la descripción) y `c
 | `MinistriesSection` | Ministerios | Ministerios agrupados por `MINISTRY_GROUPS`, con `MinistryModal` |
 | `MinistryModal` | Ministerios | Modal con los subgrupos y miembros de un ministerio |
 | `WeeklyRhythm` | Eventos | Franja navy "Nuestra semana": los cultos de `SCHEDULE` en columnas, marcando el día en curso |
-| `EventsSection` | Eventos | Franja semanal + eventos especiales (próximos y pasados) |
+| `EventsSection` | Eventos | Franja semanal + eventos especiales (próximos y pasados). Si el evento trae `image`, usa `BannerEventCard` (foto arriba con velo navy + sello de fecha) |
 | `GallerySection` | Galería | Galería con filtro por categoría |
 
 ## Hooks personalizados
@@ -124,7 +124,7 @@ Single-page con secciones en este orden, navegables por anchor:
 - Los componentes `ui/` son de shadcn y no se modifican directamente; extender en `site/`.
 - Estilos con clases Tailwind; tokens personalizados definidos en `styles.css` (ej. `gradient-navy`, `text-gold`).
 - No hay rutas adicionales actualmente; el sitio es una sola página.
-- Las fotos de galería viven en `public/gallery/` y se enlazan con la ruta `/gallery/archivo` en `GALLERY_PHOTOS` (no se importan). El logo y el hero sí van en `src/assets/` con `import`.
+- Las fotos de galería viven en `public/gallery/` y se enlazan con la ruta `/gallery/archivo` en `GALLERY_PHOTOS` (no se importan). Los banners de eventos, igual, en `public/events/` (1200 × 525 px, JPG) con `/events/archivo`. El logo y el hero sí van en `src/assets/` con `import`.
 
 ## Comandos
 
@@ -138,6 +138,7 @@ npm run format    # Prettier
 
 ## Información de la iglesia
 
+- **Sitio oficial**: https://iglesiadivinoredentorkimbila.com/ (mismo Worker que `tanstack-start-app.el-divino-redentor-kimbila.workers.dev`; se despliega desde `main`)
 - **Nombre oficial**: Iglesia Nacional Presbiteriana El Divino Redentor
 - **Denominación**: Iglesia Nacional Presbiteriana de México A.R.
 - **Ubicación**: Kimbilá, Izamal, Yucatán, México
@@ -191,6 +192,7 @@ Antes de trabajar, considerar la documentación en `docs/`:
 | `docs/WORKFLOW.md` | Flujo de Git (ramas, commits, PRs) |
 | `docs/DEPLOYMENT.md` | Despliegue en Cloudflare Workers |
 | `docs/CHECKLIST.md` | Listas de verificación |
+| `docs/CHANGELOG.md` | Historial de cambios y pendientes (actualizarlo al cerrar cada cambio) |
 
 ## Reglas técnicas (resumen operativo)
 
@@ -227,7 +229,7 @@ Para tareas grandes, dividir el trabajo y confirmar entre fases:
 2. **Propuesta** — explicar qué se hará, qué archivos se tocan y por qué. Esperar aprobación para cambios grandes.
 3. **Implementación** — aplicar el cambio mínimo necesario, respetando las reglas técnicas y de privacidad.
 4. **Validación** — `npm run lint` y `npm run build`; revisar la sección afectada.
-5. **Cierre** — resumir lo hecho. No commitear ni desplegar salvo que se pida.
+5. **Cierre** — resumir lo hecho y anotarlo en `docs/CHANGELOG.md`. No commitear ni desplegar salvo que se pida.
 
 ## Cómo pedir cambios futuros (para quien usa Claude Code)
 
@@ -236,4 +238,4 @@ Para obtener buenos resultados, al pedir un cambio incluir:
 - **Qué** se quiere cambiar y **en qué sección** (ej. "el horario del culto juvenil").
 - Si es **contenido** (entonces va en `church.ts`) o **diseño** (entonces aplica el flujo de rediseño UI/UX de arriba).
 - Si es un cambio **grande**, pedir primero un diagnóstico y una propuesta antes de editar.
-- Indicar la **rama** de trabajo (por defecto `develop`).
+- Indicar la **rama** de trabajo (por defecto, una `feat/*` nueva creada desde `main`; `develop` está en desuso).
