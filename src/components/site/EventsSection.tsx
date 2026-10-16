@@ -68,8 +68,10 @@ function BannerEventCard({ event, delay }: { event: ChurchEvent; delay: number }
             src={event.image}
             alt=""
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            className="absolute inset-0 h-full w-full object-cover saturate-[0.85] transition-transform duration-700 group-hover:scale-[1.03]"
           />
+          {/* Velo navy: une la foto a la paleta del sitio y da contraste al sello */}
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/55 via-primary/10 to-transparent" />
           <div className="absolute left-4 bottom-4 bg-card/95 backdrop-blur-sm border border-border rounded-md px-3 py-1.5 text-center shadow-sm">
             <p className="font-display text-2xl text-primary leading-none">{day}</p>
             <p className="text-[10px] uppercase tracking-wider text-gold mt-0.5">{month}</p>
