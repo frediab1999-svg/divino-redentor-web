@@ -37,11 +37,68 @@ function formatTime(time?: string): string {
   return `${display}:${m} ${suffix}`;
 }
 
+function EventMeta({ event }: { event: ChurchEvent }) {
+  const { label: statusLabel, dot } = STATUS_CONFIG[getEventStatus(event)];
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-2">
+      <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
+        <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
+        {statusLabel}
+      </span>
+      <span className="inline-flex items-center text-[10px] uppercase tracking-[0.15em] px-2 py-0.5 rounded-md bg-secondary text-primary/80 border border-border">
+        {EVENT_CATEGORY_LABELS[event.category]}
+      </span>
+    </div>
+  );
+}
+
+// Variante con banner: ilustración arriba y la fecha como sello sobre ella.
+function BannerEventCard({ event, delay }: { event: ChurchEvent; delay: number }) {
+  const { day, month } = formatDate(event.date);
+
+  return (
+    <AnimatedSection delay={delay} className="h-full">
+      <article
+        className={`group h-full bg-card border rounded-lg overflow-hidden flex flex-col transition-colors hover:border-primary/30 ${
+          event.featured ? "border-border border-t-4 border-t-primary" : "border-border"
+        }`}
+      >
+        <div className="relative aspect-[16/7] bg-primary overflow-hidden">
+          <img
+            src={event.image}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover saturate-[0.85] transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+          {/* Velo navy: une la foto a la paleta del sitio y da contraste al sello */}
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/55 via-primary/10 to-transparent" />
+          <div className="absolute left-4 bottom-4 bg-card/95 backdrop-blur-sm border border-border rounded-md px-3 py-1.5 text-center shadow-sm">
+            <p className="font-display text-2xl text-primary leading-none">{day}</p>
+            <p className="text-[10px] uppercase tracking-wider text-gold mt-0.5">{month}</p>
+          </div>
+        </div>
+
+        <div className="p-5 flex-1 min-w-0">
+          <EventMeta event={event} />
+          <h3 className="font-display text-lg text-primary leading-tight">{event.title}</h3>
+          <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{event.description}</p>
+
+          {(event.location || event.time) && (
+            <div className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
+              <MapPinIcon className="h-3.5 w-3.5 shrink-0" />
+              {[event.location, formatTime(event.time)].filter(Boolean).join(" · ")}
+            </div>
+          )}
+        </div>
+      </article>
+    </AnimatedSection>
+  );
+}
+
 function EventCard({ event, delay }: { event: ChurchEvent; delay: number }) {
-  const status = getEventStatus(event);
-  const { label: statusLabel, dot } = STATUS_CONFIG[status];
+  if (event.image) return <BannerEventCard event={event} delay={delay} />;
+
   const { day, month, year } = formatDate(event.date);
-  const categoryLabel = EVENT_CATEGORY_LABELS[event.category];
 
   return (
     <AnimatedSection delay={delay} className="h-full">
@@ -66,17 +123,8 @@ function EventCard({ event, delay }: { event: ChurchEvent; delay: number }) {
 
         {/* Contenido */}
         <div className="p-5 flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-2">
-            {/* Estado: etiqueta fina con punto */}
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
-              {statusLabel}
-            </span>
-            {/* Un solo chip de categoría */}
-            <span className="inline-flex items-center text-[10px] uppercase tracking-[0.15em] px-2 py-0.5 rounded-md bg-secondary text-primary/80 border border-border">
-              {categoryLabel}
-            </span>
-          </div>
+          {/* Estado (etiqueta fina con punto) y un solo chip de categoría */}
+          <EventMeta event={event} />
 
           <h3 className="font-display text-lg text-primary leading-tight">{event.title}</h3>
           <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{event.description}</p>
