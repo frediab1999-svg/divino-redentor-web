@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3262"/>
+      <stop offset="1" stop-color="#14254a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.6" r="0.35">
+      <stop offset="0" stop-color="#c9a066" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#c9a066" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#efe6d6" opacity="0.07"/>
+    </pattern>
+    <g id="p">
+      <path d="M-28 0 C-28 -26 28 -26 28 0 Z" vector-effect="non-scaling-stroke"/>
+      <circle cx="0" cy="-42" r="14" vector-effect="non-scaling-stroke"/>
+    </g>
+  </defs>
+  <rect width="800" height="350" fill="url(#bg)"/>
+  <rect width="800" height="350" fill="url(#dots)"/>
+
+  <!-- Lámpara colgante -->
+  <line x1="400" y1="0" x2="400" y2="62" stroke="#d8b47c" stroke-width="1" opacity="0.5"/>
+  <path d="M384 62 L416 62 L408 76 L392 76 Z" fill="none" stroke="#d8b47c" stroke-width="1.2" opacity="0.8"/>
+
+  <!-- Fila del fondo -->
+  <g fill="#182b55" stroke="#efe6d6" stroke-width="1.4" opacity="0.75">
+    <use href="#p" transform="translate(268 196) scale(0.72)"/>
+    <use href="#p" transform="translate(334 184) scale(0.72)"/>
+    <use href="#p" transform="translate(400 180) scale(0.72)"/>
+    <use href="#p" transform="translate(466 184) scale(0.72)"/>
+    <use href="#p" transform="translate(532 196) scale(0.72)"/>
+  </g>
+
+  <!-- Mesa redonda -->
+  <rect width="800" height="350" fill="url(#glow)"/>
+  <ellipse cx="400" cy="232" rx="190" ry="54" fill="#1a2e5a" stroke="#d8b47c" stroke-width="1.6"/>
+  <ellipse cx="400" cy="232" rx="160" ry="40" fill="none" stroke="#d8b47c" stroke-width="1" opacity="0.3"/>
+
+  <!-- Biblia abierta -->
+  <g fill="none" stroke="#d8b47c" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M400 238 C384 230 366 230 352 234 L356 220 C370 216 386 217 400 224 Z" fill="#c9a066" fill-opacity="0.15"/>
+    <path d="M400 238 C416 230 434 230 448 234 L444 220 C430 216 414 217 400 224 Z" fill="#c9a066" fill-opacity="0.15"/>
+    <line x1="400" y1="224" x2="400" y2="238"/>
+  </g>
+
+  <!-- Fila del frente (de espaldas) -->
+  <g fill="#16274d" stroke="#d8b47c" stroke-width="1.6">
+    <use href="#p" transform="translate(216 326) scale(1.15)"/>
+    <use href="#p" transform="translate(584 326) scale(1.15)"/>
+  </g>
+</svg>

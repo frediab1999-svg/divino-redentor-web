@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3262"/>
+      <stop offset="1" stop-color="#14254a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.55" r="0.42">
+      <stop offset="0" stop-color="#c9a066" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#c9a066" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#efe6d6" opacity="0.07"/>
+    </pattern>
+    <g id="p">
+      <path d="M-28 0 C-28 -26 28 -26 28 0 Z" vector-effect="non-scaling-stroke"/>
+      <circle cx="0" cy="-42" r="14" vector-effect="non-scaling-stroke"/>
+    </g>
+  </defs>
+  <rect width="800" height="350" fill="url(#bg)"/>
+  <rect width="800" height="350" fill="url(#dots)"/>
+  <rect width="800" height="350" fill="url(#glow)"/>
+
+  <!-- Arco que une a ambas congregaciones -->
+  <path d="M118 292 C118 104 682 104 682 292" fill="none" stroke="#d8b47c" stroke-width="1.2" opacity="0.45"/>
+  <path d="M78 292 C78 62 722 62 722 292" fill="none" stroke="#d8b47c" stroke-width="1" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.35"/>
+  <circle cx="400" cy="117" r="3" fill="#d8b47c"/>
+  <circle cx="400" cy="117" r="9" fill="none" stroke="#d8b47c" stroke-width="1" opacity="0.5"/>
+
+  <!-- Línea de suelo -->
+  <line x1="60" y1="292" x2="740" y2="292" stroke="#efe6d6" stroke-width="1" opacity="0.15"/>
+
+  <!-- Hermanos que reciben (dorado) -->
+  <g fill="#182b55" stroke="#d8b47c" stroke-width="1.6">
+    <use href="#p" transform="translate(178 292) scale(1.12)" opacity="0.55"/>
+    <use href="#p" transform="translate(258 292) scale(1.3)" opacity="0.8"/>
+    <use href="#p" transform="translate(347 292) scale(1.5)"/>
+  </g>
+  <!-- Hermanos que llegan (crema) -->
+  <g fill="#182b55" stroke="#efe6d6" stroke-width="1.6">
+    <use href="#p" transform="translate(453 292) scale(1.5)"/>
+    <use href="#p" transform="translate(542 292) scale(1.3)" opacity="0.8"/>
+    <use href="#p" transform="translate(622 292) scale(1.12)" opacity="0.55"/>
+  </g>
+
+  <g fill="#efe6d6">
+    <circle cx="250" cy="120" r="1.4" opacity="0.4"/>
+    <circle cx="560" cy="104" r="1.6" opacity="0.4"/>
+    <circle cx="660" cy="170" r="1.2" opacity="0.3"/>
+    <circle cx="140" cy="180" r="1.2" opacity="0.3"/>
+  </g>
+</svg>
