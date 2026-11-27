@@ -109,8 +109,11 @@ Criterios que funcionaron (octubre 2026): imágenes en tonos **fríos o azules**
 | Archivo | Evento | Foto de Unsplash |
 |---|---|---|
 | `bautismo.jpg` | Bautismo | `photo-1735754334934-ebf19271f2b4`, gota de agua sobre agua azul |
-| `recepcion.jpg` | Recepción hnos. Tekantó | `photo-1570884148924-54f2e9def21c`, dos hermanos abrazándose |
+| `recepcion.jpg` | Recepción hnos. Tekantó · Santa Comunión y recepción | `photo-1570884148924-54f2e9def21c`, dos hermanos abrazándose |
 | `consistorio.jpg` | Reunión de Consistorio | `photo-1517048676732-d65bc937f952`, personas reunidas en una mesa |
+| `culto-zona.jpg` | Culto de Zona | `photo-1740650511388-f693ce80016c`, congregación con manos levantadas |
+| `iglesia-emanuel.jpg` | Culto en la Iglesia Emanuel | `photo-1535119403-61b2d00d6c20`, cantante de alabanza con la mano levantada |
+| `cantata.jpg` | Cantata de Navidad | `photo-1482627750753-afdba16659ef`, carpeta de partituras de coro con luces |
 
 > Las fotos se pueden **reutilizar**: la próxima Reunión de Consistorio puede usar otra vez `/events/consistorio.jpg`.
 

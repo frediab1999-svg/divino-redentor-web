@@ -9,12 +9,19 @@ El detalle técnico de cada cambio está en `git log`.
 
 | Tema | Estado | Notas |
 |------|--------|-------|
-| **Eventos de noviembre** | Por agregar | Mismo proceso que octubre: rama `feat/eventos-noviembre`, datos en `EVENTS`, banner opcional en `public/events/`. Los banners de octubre se pueden reutilizar (ej. `consistorio.jpg`). |
 | **Versión en inglés** | Pausada desde 2026-09-06 | Para visitantes de Estados Unidos que llegan al pueblo. Diagnóstico hecho, sin código todavía. Plan de 4 fases: 1) preparar los datos (día como número, horas en 24h, locale variable, plurales con `Intl.PluralRules`); 2) extraer ~144 textos de interfaz a un diccionario propio, sin librerías nuevas; 3) ruta `/en` con selector en el Navbar y `hreflang`; 4) traducir primero lo esencial (horarios, ubicación, contacto). Historia y testimonios, después y por alguien bilingüe de la congregación. Falta decidir el alcance y qué nombres se quedan en español (Consistorio, EFC, coros). |
 | **Rama `develop`** | En desuso | Quedó atrás de `main`. Si se retoma: `git switch develop && git merge main`. Si no, se puede borrar. |
 | **Fotos reales en los banners** | Opcional | Los banners de eventos usan fotos de Unsplash. Si la iglesia tiene fotos propias (con permiso de quienes aparecen), basta con reemplazar el archivo en `public/events/`. |
 
 ---
+
+## 2026-11-27 — Eventos de noviembre y diciembre
+
+- **Eventos nuevos, todos con banner:** Santa Comunión y recepción de los hermanos (dom 29 nov, 6 pm), Culto de Zona en Hoctún (sáb 5 dic, 6 pm), Culto en la Iglesia Emanuel (sáb 19 dic, 6 pm, toda la iglesia invitada) y Cantata de Navidad del Coro Iglesia Canto de Libertad (vie 25 dic, 7 pm).
+- **Banners:** la Comunión reutiliza `recepcion.jpg` (el abrazo). Fotos nuevas de Unsplash: `culto-zona.jpg`, `iglesia-emanuel.jpg` y `cantata.jpg`. Detalle en `docs/IMAGES-GUIDE.md`.
+  - Para la Iglesia Emanuel se descartó la foto de un templo antiguo porque parecía iglesia católica; se eligió una escena de alabanza. También se descartó una foto de cáliz y pan para la Comunión.
+  - La Cantata no lleva `featured`: el borde extra la desalineaba de la tarjeta vecina.
+- **Publicado** en el dominio oficial.
 
 ## 2026-10-15 — Eventos de octubre con banner · documentación al día
 
