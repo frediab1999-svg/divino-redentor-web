@@ -1159,6 +1159,49 @@ export const EVENTS: ChurchEvent[] = [
       "Reunión ordinaria del Consistorio para el gobierno y cuidado pastoral de la iglesia.",
     category: "reunion",
   },
+  {
+    id: "comunion-recepcion-2026-11",
+    title: "Santa Comunión y recepción de los hermanos",
+    date: "2026-11-29",
+    time: "18:00",
+    location: "Divino Redentor",
+    image: "/events/recepcion.jpg",
+    description:
+      "Culto de Santa Cena, donde participamos juntos de la mesa del Señor y celebramos la recepción de los hermanos.",
+    category: "culto",
+  },
+  {
+    id: "culto-zona-hoctun-2026-12",
+    title: "Culto de Zona",
+    date: "2026-12-05",
+    time: "18:00",
+    location: "Hoctún",
+    image: "/events/culto-zona.jpg",
+    description: "Nos unimos a las iglesias de la zona para un culto de adoración en Hoctún.",
+    category: "culto",
+  },
+  {
+    id: "culto-iglesia-emanuel-2026-12",
+    title: "Culto en la Iglesia Emanuel",
+    date: "2026-12-19",
+    time: "18:00",
+    location: "Iglesia Emanuel",
+    image: "/events/iglesia-emanuel.jpg",
+    description:
+      "Visitamos a los hermanos de la Iglesia Emanuel para adorar juntos. Toda la iglesia está invitada.",
+    category: "culto",
+  },
+  {
+    id: "cantata-navidad-2026",
+    title: "Cantata de Navidad",
+    date: "2026-12-25",
+    time: "19:00",
+    location: "Divino Redentor",
+    image: "/events/cantata.jpg",
+    description:
+      "El Coro Iglesia Canto de Libertad presenta su cantata navideña para celebrar el nacimiento de nuestro Salvador.",
+    category: "especial",
+  },
 ];
 
 // ─── GALERÍA ──────────────────────────────────────────────────────────────────
