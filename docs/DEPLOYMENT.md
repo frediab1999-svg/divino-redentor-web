@@ -60,7 +60,7 @@ npx wrangler deploy # Publicar en Cloudflare (solo desde main y con el cambio ap
 > ```bash
 > npx wrangler login
 > ```
-> (En Claude Code puedes escribir `! npx wrangler login` para ejecutarlo tú directamente.)
+> (En Claude Code puedes escribir `! npx wrangler login` para ejecutarlo tú directamente. El `!` debe ir **al inicio**, sin espacios antes; si no, se toma como texto. También puedes pedirle a Claude que lo lance: se abre el navegador y solo tienes que aceptar.)
 
 ### Si el deploy falla con "Failed to fetch auth token"
 
@@ -72,6 +72,8 @@ X [ERROR] In a non-interactive environment, it's necessary to set a CLOUDFLARE_A
 ```
 
 No es un problema del código. La solución es correr `npx wrangler login`, aceptar en el navegador (**Allow**) y repetir `npx wrangler deploy`.
+
+Justo después de desplegar, algunos servidores de Cloudflare pueden servir la versión anterior unos segundos (por ejemplo, un banner nuevo da 404). Es normal: recarga y en poco tiempo responde bien en todos.
 
 ## Qué revisar antes de desplegar
 
