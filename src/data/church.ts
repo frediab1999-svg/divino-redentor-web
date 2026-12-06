@@ -1177,8 +1177,42 @@ export const EVENTS: ChurchEvent[] = [
     time: "18:00",
     location: "Hoctún",
     image: "/events/culto-zona.jpg",
-    description: "Nos unimos a las iglesias de la zona para un culto de adoración en Hoctún.",
+    description:
+      "Nos unimos a las iglesias de la zona para un culto de adoración en Hoctún, con la participación de nuestro grupo de alabanza.",
     category: "culto",
+  },
+  {
+    id: "noche-alabanza-femenil-2026-12",
+    title: "Noche de Alabanza",
+    date: "2026-12-12",
+    time: "18:00",
+    location: "Divino Redentor",
+    image: "/events/noche-alabanza.jpg",
+    description:
+      "La Sociedad Femenil nos invita a una noche dedicada a alabar a Dios con cantos y gratitud.",
+    category: "femenil",
+  },
+  {
+    id: "visita-coro-seminario-2026-12",
+    title: "Visita del coro del seminario",
+    date: "2026-12-13",
+    time: "18:00",
+    location: "Divino Redentor",
+    image: "/events/coro-seminario.jpg",
+    description:
+      "Recibimos la visita del coro del seminario, que nos acompañará con sus himnos en el culto dominical.",
+    category: "especial",
+  },
+  {
+    id: "actividad-juvenil-tzon-2026-12",
+    title: "Actividad de la Sociedad Juvenil",
+    date: "2026-12-19",
+    time: "09:00",
+    location: "San Francisco Tzon",
+    image: "/events/juvenil-campo.jpg",
+    description:
+      "Los jóvenes de la Sociedad Juvenil visitan el campo de San Francisco Tzon para servir y compartir con los hermanos.",
+    category: "juvenil",
   },
   {
     id: "culto-iglesia-emanuel-2026-12",
@@ -1192,6 +1226,17 @@ export const EVENTS: ChurchEvent[] = [
     category: "culto",
   },
   {
+    id: "nochebuena-2026",
+    title: "Culto de Nochebuena",
+    date: "2026-12-24",
+    time: "19:00",
+    location: "Divino Redentor",
+    image: "/events/nochebuena.jpg",
+    description:
+      "Nos reunimos en familia para celebrar con gratitud el nacimiento de nuestro Señor Jesucristo.",
+    category: "culto",
+  },
+  {
     id: "cantata-navidad-2026",
     title: "Cantata de Navidad",
     date: "2026-12-25",
@@ -1201,6 +1246,27 @@ export const EVENTS: ChurchEvent[] = [
     description:
       "El Coro Iglesia Canto de Libertad presenta su cantata navideña para celebrar el nacimiento de nuestro Salvador.",
     category: "especial",
+  },
+  {
+    id: "comunion-2026-12",
+    title: "Santa Comunión",
+    date: "2026-12-27",
+    time: "18:00",
+    location: "Divino Redentor",
+    image: "/events/recepcion.jpg",
+    description: "Culto de Santa Cena para cerrar el año participando juntos de la mesa del Señor.",
+    category: "culto",
+  },
+  {
+    id: "fin-de-ano-2026",
+    title: "Culto de fin de año",
+    date: "2026-12-31",
+    time: "20:00",
+    location: "Divino Redentor",
+    image: "/events/fin-de-ano.jpg",
+    description:
+      "Despedimos el año dando gracias a Dios por su fidelidad y encomendándole el año que comienza.",
+    category: "culto",
   },
 ];
 
