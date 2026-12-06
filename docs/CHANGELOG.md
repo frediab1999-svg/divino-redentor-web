@@ -15,6 +15,13 @@ El detalle técnico de cada cambio está en `git log`.
 
 ---
 
+## 2026-12-05 — Agenda completa de diciembre
+
+- **Eventos nuevos, todos con banner:** Noche de Alabanza de la Sociedad Femenil (sáb 12, 6 pm), Visita del coro del seminario (dom 13, 6 pm), Actividad de la Sociedad Juvenil en San Francisco Tzon (sáb 19, 9 am), Culto de Nochebuena (jue 24, 7 pm), Santa Comunión (dom 27, 6 pm) y Culto de fin de año (jue 31, 8 pm).
+- **Culto de Zona en Hoctún:** la descripción ahora menciona la participación del grupo de alabanza. Iglesia Emanuel y Cantata ya estaban.
+- **Banners:** fotos nuevas de Unsplash en `public/events/` (`noche-alabanza`, `coro-seminario`, `juvenil-campo`, `nochebuena`, `fin-de-ano`). La Comunión reutiliza `recepcion.jpg`, como en noviembre. Para el coro se eligió un grupo cantando en escenario oscuro, para que no se viera igual que la Noche de Alabanza del día anterior.
+- Se usa la grafía del sitio, **San Francisco Tzon** (la lista decía «Dzon»).
+
 ## 2026-11-27 — Eventos de noviembre y diciembre
 
 - **Eventos nuevos, todos con banner:** Santa Comunión y recepción de los hermanos (dom 29 nov, 6 pm), Culto de Zona en Hoctún (sáb 5 dic, 6 pm), Culto en la Iglesia Emanuel (sáb 19 dic, 6 pm, toda la iglesia invitada) y Cantata de Navidad del Coro Iglesia Canto de Libertad (vie 25 dic, 7 pm).
