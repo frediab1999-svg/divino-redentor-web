@@ -21,6 +21,7 @@ El detalle técnico de cada cambio está en `git log`.
 - **Culto de Zona en Hoctún:** la descripción ahora menciona la participación del grupo de alabanza. Iglesia Emanuel y Cantata ya estaban.
 - **Banners:** fotos nuevas de Unsplash en `public/events/` (`noche-alabanza`, `coro-seminario`, `juvenil-campo`, `nochebuena`, `fin-de-ano`). La Comunión reutiliza `recepcion.jpg`, como en noviembre. Para el coro se eligió un grupo cantando en escenario oscuro, para que no se viera igual que la Noche de Alabanza del día anterior.
 - Se usa la grafía del sitio, **San Francisco Tzon** (la lista decía «Dzon»).
+- **Publicado** en el dominio oficial (versión `f265080c`).
 
 ## 2026-11-27 — Eventos de noviembre y diciembre
 
