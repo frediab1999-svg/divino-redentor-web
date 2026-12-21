@@ -8,9 +8,9 @@ Landing page institucional de la **Iglesia Nacional Presbiteriana El Divino Rede
 
 ## ¿Qué es este proyecto?
 
-Es un sitio web de una sola página (single-page) que presenta la información pública de la iglesia: historia, estadísticas de la congregación, testimonios, liderazgo, ministerios, horarios de culto, eventos, galería fotográfica y datos de contacto.
+Es un sitio web de una página principal más `/historia`, que presenta la información pública de la iglesia: historia, estadísticas de la congregación, testimonios, liderazgo, ministerios, horarios de culto, eventos, galería fotográfica y datos de contacto.
 
-**Secciones de la página**, en orden: Inicio · Historia · Estadísticas · Testimonios · Liderazgo · Ministerios · Eventos (franja "Nuestra semana" + eventos especiales) · Galería · Contacto.
+**Secciones de la página**, en orden: Inicio · Estadísticas · Testimonios · Liderazgo · Ministerios · Eventos (franja "Nuestra semana" + eventos especiales) · Galería · Contacto.
 
 ### Objetivo del sitio
 

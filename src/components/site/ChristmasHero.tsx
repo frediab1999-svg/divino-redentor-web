@@ -11,6 +11,25 @@ import {
 import { NavigationGuide } from "./NavigationGuide";
 import { StarIcon, WhatsAppIcon } from "./section-icons";
 
+// Estrellas que parpadean sobre la foto: posición en % del cielo y tamaño en px.
+// En celular se ocultan las que caerían detrás del titular.
+const TWINKLES = [
+  { left: 4, top: 16, size: 15 },
+  { left: 13, top: 9, size: 8 },
+  { left: 27, top: 12, size: 11 },
+  { left: 39, top: 8, size: 8 },
+  { left: 49, top: 19, size: 17 },
+  { left: 57, top: 11, size: 10 },
+  { left: 61, top: 33, size: 11 },
+  { left: 54, top: 46, size: 8 },
+  { left: 68, top: 15, size: 8 },
+  { left: 88, top: 12, size: 13 },
+  { left: 95, top: 24, size: 10 },
+  { left: 97, top: 43, size: 15 },
+  { left: 2, top: 40, size: 10 },
+  { left: 47, top: 58, size: 10 },
+];
+
 function formatDate(date: string) {
   const [year, month, day] = date.split("-").map(Number);
   const utc = new Date(Date.UTC(year, month - 1, day));
@@ -38,7 +57,7 @@ function describe(event: ChurchEvent) {
 function InvitationCard({ event }: { event: ChurchEvent }) {
   const { day, month, when } = describe(event);
   return (
-    <div className="rounded-md bg-background p-6 text-primary shadow-2xl lining-nums lg:p-8">
+    <div className="christmas-card rounded-md bg-background p-6 text-primary shadow-2xl lining-nums lg:p-8">
       <p>{CHRISTMAS.cardLabel}</p>
       <time dateTime={event.date} className="mt-3 flex items-center gap-5">
         <span className="font-display text-7xl leading-none lg:text-8xl">{day}</span>
@@ -98,6 +117,23 @@ export function ChristmasHero() {
           />
         </picture>
         <div aria-hidden="true" className="christmas-hero-veil absolute inset-0 -z-10" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10">
+          {TWINKLES.map((s, i) => (
+            <span
+              key={i}
+              className={`christmas-twinkle absolute text-primary-foreground ${s.top < 22 && s.left < 70 ? "hidden md:block" : ""}`}
+              style={{
+                left: `${s.left}%`,
+                top: `${s.top}%`,
+                width: s.size,
+                animationDelay: `${(i * 0.67) % 3.5}s`,
+                animationDuration: `${3 + (i % 4) * 0.7}s`,
+              }}
+            >
+              <StarIcon className="w-full" />
+            </span>
+          ))}
+        </div>
 
         <div className="mx-auto grid w-full max-w-7xl items-center gap-x-10 px-5 md:grid-cols-[1fr_19rem] lg:grid-cols-[1fr_22rem] lg:px-6 xl:px-10">
           <div>
@@ -126,10 +162,8 @@ export function ChristmasHero() {
 
           {/* La estrella de Belén guía hacia la invitación. */}
           <div className="mt-12 md:mt-0">
-            <div
-              aria-hidden="true"
-              className="relative mx-auto h-20 w-0.5 bg-gradient-to-b from-gold to-gold/20 md:h-24"
-            >
+            <div aria-hidden="true" className="relative mx-auto h-20 w-0.5 md:h-24">
+              <span className="christmas-beam absolute inset-0 bg-gradient-to-b from-gold to-gold/20" />
               <StarIcon className="christmas-star absolute -top-4 left-1/2 h-14 w-14 -translate-x-1/2 text-gold" />
             </div>
             {next && <InvitationCard event={next} />}

@@ -117,8 +117,34 @@
   );
 }
 .christmas-star { filter: drop-shadow(0 0 16px var(--gold)); }
+.christmas-twinkle { opacity: 0.6; }
+/* Entrada: aparece la estrella, su luz baja y la invitación se ilumina una vez.
+   El texto no se anima. Con movimiento reducido todo queda quieto y visible. */
 @media (prefers-reduced-motion: no-preference) {
-  .christmas-star { animation: christmas-glow 5s ease-in-out infinite; }
+  .christmas-twinkle { animation: christmas-twinkle 3.5s ease-in-out infinite; }
+  .christmas-star {
+    animation:
+      christmas-star-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards,
+      christmas-glow 5s ease-in-out 2.4s infinite;
+  }
+  .christmas-beam {
+    transform-origin: top;
+    animation: christmas-beam 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.2s backwards;
+  }
+  .christmas-card { animation: christmas-lit 1.6s ease-out 1.6s; }
+}
+@keyframes christmas-twinkle {
+  0%, 100% { opacity: 0.15; scale: 0.7; }
+  50% { opacity: 0.95; scale: 1; }
+}
+@keyframes christmas-star-in {
+  from { opacity: 0; scale: 0; rotate: -45deg; }
+}
+@keyframes christmas-beam {
+  from { transform: scaleY(0); }
+}
+@keyframes christmas-lit {
+  35% { box-shadow: 0 0 60px 6px oklch(0.87 0.085 86 / 65%); }
 }
 @keyframes christmas-glow {
   50% { scale: 1.1; }
