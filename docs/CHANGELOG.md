@@ -15,6 +15,13 @@ El detalle técnico de cada cambio está en `git log`.
 
 ---
 
+## 2026-12-21 — Tema navideño (en revisión, sin publicar)
+
+- **Tema de temporada:** rojo vino, crema y dorado, según las publicaciones de Facebook. Solo redefine los colores en `styles.css` (`[data-theme="navidad"]`); el diseño general no cambia.
+- **Fechas automáticas:** se activa entre `from` y `to` de `CHRISTMAS` en `church.ts` (hasta el 6 de enero de 2027, hora de Yucatán) y después vuelve solo al diseño general. Los textos de la portada también están ahí.
+- **Portada navideña** (`ChristmasHero`): logo EDR dorado, estrella, pesebre vacío y los próximos cultos tomados de `EVENTS`. Foto de Unsplash `photo-1794479365057-dce85a5d02dc`, sin figuras.
+- **Corrección:** el estado de los eventos usa la fecha de Yucatán. Antes, desde las 6 PM el servidor daba por finalizados los eventos de esa noche.
+
 ## 2026-12-05 — Agenda completa de diciembre
 
 - **Eventos nuevos, todos con banner:** Noche de Alabanza de la Sociedad Femenil (sáb 12, 6 pm), Visita del coro del seminario (dom 13, 6 pm), Actividad de la Sociedad Juvenil en San Francisco Tzon (sáb 19, 9 am), Culto de Nochebuena (jue 24, 7 pm), Santa Comunión (dom 27, 6 pm) y Culto de fin de año (jue 31, 8 pm).
