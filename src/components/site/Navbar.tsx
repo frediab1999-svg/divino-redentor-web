@@ -25,7 +25,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // En Navidad la portada es rojo vino: arriba del todo la barra va en claro.
+  // En Navidad la portada es un cielo nocturno: arriba del todo la barra va en claro.
   const onDark = isChristmasSeason() && !scrolled;
 
   // Close mobile menu on resize to desktop
@@ -78,7 +78,7 @@ export function Navbar() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${onDark ? "bg-primary-foreground text-primary hover:bg-primary-foreground/90" : "bg-primary text-primary-foreground hover:bg-primary/90"}`}
+            className={`hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${onDark ? "border border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10" : "bg-primary text-primary-foreground hover:bg-primary/90"}`}
           >
             <WhatsAppIcon className="h-4 w-4" />
             WhatsApp
