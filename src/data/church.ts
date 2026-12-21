@@ -1055,12 +1055,23 @@ export type ChurchEvent = {
 
 export type EventStatus = "upcoming" | "today" | "finished";
 
+// Fecha de hoy (AAAA-MM-DD) en Yucatán. El servidor trabaja en UTC: sin fijar la
+// zona, desde las 6 PM los eventos de esa noche saldrían como "Finalizado".
+export function getTodayInYucatan(): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Merida",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
 export function getEventStatus(event: ChurchEvent): EventStatus {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const eventDate = new Date(event.date + "T00:00:00");
-  if (eventDate.getTime() === today.getTime()) return "today";
-  if (eventDate > today) return "upcoming";
+  const today = getTodayInYucatan();
+  if (event.date === today) return "today";
+  if (event.date > today) return "upcoming";
   return "finished";
 }
 
