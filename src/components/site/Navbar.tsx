@@ -43,7 +43,7 @@ export function Navbar() {
         scrolled ? "bg-background/90 backdrop-blur-md border-b border-border" : "bg-transparent"
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-5 lg:px-10 h-18 flex items-center justify-between gap-4">
+      <nav className="max-w-7xl mx-auto px-5 lg:px-6 xl:px-10 h-18 flex items-center justify-between gap-4">
         {/* Logo */}
         <a href="#inicio" className="flex items-center gap-2.5 shrink-0">
           <img
@@ -59,7 +59,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden lg:flex items-center gap-6">
+        <ul className="hidden lg:flex items-center gap-4 xl:gap-6">
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
               <a
