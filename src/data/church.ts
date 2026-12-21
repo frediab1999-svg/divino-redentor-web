@@ -1287,9 +1287,9 @@ export const EVENTS: ChurchEvent[] = [
 export const CHRISTMAS = {
   from: "2026-12-01",
   to: "2027-01-06",
-  eyebrow: "Navidad en Kimbilá",
-  message: "El amor de Dios se hace presente en el nacimiento de nuestro Salvador.",
+  headline: "Nos ha nacido un Salvador",
   invitation: "Te esperamos en la iglesia para celebrar juntos al Señor Jesucristo.",
+  cardLabel: "Estás invitado",
 };
 
 export function isChristmasSeason(): boolean {

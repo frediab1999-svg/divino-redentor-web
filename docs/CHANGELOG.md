@@ -19,7 +19,8 @@ El detalle técnico de cada cambio está en `git log`.
 
 - **Tema de temporada:** azul noche, crema y dorado (prototipo "Belén", elegido entre tres; sustituye a la primera versión en rojo vino). Solo redefine los colores en `styles.css` (`[data-theme="navidad"]`); el diseño general no cambia.
 - **Fechas automáticas:** se activa entre `from` y `to` de `CHRISTMAS` en `church.ts` (hasta el 6 de enero de 2027, hora de Yucatán) y después vuelve solo al diseño general. Los textos de la portada también están ahí.
-- **Portada navideña** (`ChristmasHero`): cielo nocturno con un pueblo iluminado, la estrella y los próximos cultos tomados de `EVENTS`, con día de la semana. En celular los cultos van en lista. Los accesos rápidos quedan debajo de la portada para no tapar la foto. Foto de Unsplash `photo-1530787939902-2cf0531f2148`; `belen-movil.webp` es un recorte con el cielo ampliado.
+- **Portada navideña** (`ChristmasHero`): une los dos prototipos «Belén». Titular «Nos ha nacido un Salvador», tarjeta de invitación con el próximo culto (cambia sola al pasar la fecha), la estrella que apunta a la tarjeta, los demás cultos en fila y el pueblo iluminado. Los cultos salen de `EVENTS`. Los accesos rápidos quedan debajo. Foto de Unsplash `photo-1530787939902-2cf0531f2148`; `belen-movil.webp` es un recorte con el cielo ampliado.
+- **Logo navideño** (rojo y dorado) en el menú y el pie de página durante la temporada.
 - **Menú:** entre 1024 y 1100 px el botón de WhatsApp se salía de la pantalla; se redujeron los espacios en ese rango.
 - **Corrección:** el estado de los eventos usa la fecha de Yucatán. Antes, desde las 6 PM el servidor daba por finalizados los eventos de esa noche.
 
