@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import logo from "@/assets/logo-edr.png";
 import logoNavidad from "@/assets/navidad/logo-edr-dorado.webp";
 import { WHATSAPP_URL, isChristmasSeason } from "@/data/church";
+import { SiteLink } from "./SiteLink";
 import { WhatsAppIcon } from "./section-icons";
 
 const NAV_LINKS = [
   { href: "#inicio", label: "Inicio" },
-  { href: "#historia", label: "Historia" },
+  { href: "/historia", label: "Historia" },
   { href: "#testimonios", label: "Testimonios" },
   { href: "#liderazgo", label: "Liderazgo" },
   { href: "#ministerios", label: "Ministerios" },
@@ -26,9 +28,10 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // En Navidad la portada es un cielo nocturno: arriba del todo la barra va en claro.
+  // Sobre fondo oscuro (portada de Navidad y /historia) la barra va en claro arriba del todo.
   const christmas = isChristmasSeason();
-  const onDark = christmas && !scrolled;
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const onDark = (christmas || pathname === "/historia") && !scrolled;
 
   // Close mobile menu on resize to desktop
   useEffect(() => {
@@ -47,7 +50,7 @@ export function Navbar() {
     >
       <nav className="max-w-7xl mx-auto px-5 lg:px-6 xl:px-10 h-18 flex items-center justify-between gap-4">
         {/* Logo */}
-        <a href="#inicio" className="flex items-center gap-2.5 shrink-0">
+        <SiteLink href="#inicio" className="flex items-center gap-2.5 shrink-0">
           <img
             src={christmas ? logoNavidad : logo}
             alt="Logo El Divino Redentor"
@@ -58,18 +61,19 @@ export function Navbar() {
           >
             El Divino Redentor
           </span>
-        </a>
+        </SiteLink>
 
         {/* Desktop links */}
         <ul className="hidden lg:flex items-center gap-4 xl:gap-6">
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
-              <a
+              <SiteLink
                 href={l.href}
-                className={`text-sm transition-colors ${onDark ? "text-primary-foreground/85 hover:text-primary-foreground" : "text-foreground/75 hover:text-gold"}`}
+                aria-current={l.href === pathname ? "page" : undefined}
+                className={`text-sm transition-colors ${onDark ? "text-primary-foreground/85 hover:text-primary-foreground" : "text-foreground/75 hover:text-gold"} aria-[current=page]:underline aria-[current=page]:underline-offset-8`}
               >
                 {l.label}
-              </a>
+              </SiteLink>
             </li>
           ))}
         </ul>
@@ -119,13 +123,14 @@ export function Navbar() {
         <ul className="px-5 py-4 space-y-0.5">
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
-              <a
+              <SiteLink
                 href={l.href}
+                aria-current={l.href === pathname ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className="block py-2.5 px-3 rounded-lg text-foreground/80 hover:text-gold hover:bg-secondary transition-colors text-sm"
+                className="block py-2.5 px-3 rounded-lg text-foreground/80 hover:text-gold hover:bg-secondary aria-[current=page]:bg-secondary transition-colors text-sm"
               >
                 {l.label}
-              </a>
+              </SiteLink>
             </li>
           ))}
         </ul>

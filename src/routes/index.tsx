@@ -5,7 +5,6 @@ import { Navbar } from "@/components/site/Navbar";
 import { AnimatedSection } from "@/components/site/AnimatedSection";
 import { ChristmasHero } from "@/components/site/ChristmasHero";
 import { NavigationGuide } from "@/components/site/NavigationGuide";
-import { HistoryTimeline } from "@/components/site/HistoryTimeline";
 import { StatsSection } from "@/components/site/StatsSection";
 import { LeadershipSection } from "@/components/site/LeadershipSection";
 import { MinistriesSection } from "@/components/site/MinistriesSection";
@@ -14,6 +13,7 @@ import { GallerySection } from "@/components/site/GallerySection";
 import { TestimoniesSection } from "@/components/site/TestimoniesSection";
 import { ContactSection } from "@/components/site/ContactSection";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteLink } from "@/components/site/SiteLink";
 import { WhatsAppIcon } from "@/components/site/section-icons";
 import { WHATSAPP_URL, isChristmasSeason } from "@/data/church";
 
@@ -79,12 +79,12 @@ function Home() {
                   <WhatsAppIcon className="h-[18px] w-[18px]" />
                   Contactar por WhatsApp
                 </a>
-                <a
-                  href="#historia"
+                <SiteLink
+                  href="/historia"
                   className="inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-primary/30 text-primary px-7 py-3 rounded-md hover:bg-primary/5 transition-colors"
                 >
                   Conocer nuestra historia
-                </a>
+                </SiteLink>
               </div>
             </AnimatedSection>
           </div>
@@ -94,9 +94,6 @@ function Home() {
           </div>
         </section>
       )}
-
-      {/* ── HISTORIA ──────────────────────────────────────────────────────── */}
-      <HistoryTimeline />
 
       {/* ── ESTADÍSTICAS ──────────────────────────────────────────────────── */}
       <StatsSection />

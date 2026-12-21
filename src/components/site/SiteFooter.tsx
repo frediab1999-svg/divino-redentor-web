@@ -8,9 +8,10 @@ import {
   isChristmasSeason,
 } from "@/data/church";
 import { MapPinIcon, WhatsAppIcon, FacebookIcon, InstagramIcon } from "./section-icons";
+import { SiteLink } from "./SiteLink";
 
 const FOOTER_LINKS: [string, string][] = [
-  ["#historia", "Historia"],
+  ["/historia", "Historia"],
   ["#testimonios", "Testimonios"],
   ["#liderazgo", "Liderazgo"],
   ["#ministerios", "Ministerios"],
@@ -48,13 +49,13 @@ export function SiteFooter() {
             <p className="text-xs uppercase tracking-[0.22em] text-gold mb-4">Navegación</p>
             <nav className="grid grid-cols-2 gap-x-6 gap-y-2.5">
               {FOOTER_LINKS.map(([href, label]) => (
-                <a
+                <SiteLink
                   key={href}
                   href={href}
                   className="text-sm text-primary-foreground/70 hover:text-gold transition-colors"
                 >
                   {label}
-                </a>
+                </SiteLink>
               ))}
             </nav>
           </div>
