@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import logo from "@/assets/logo-edr.png";
+import logoNavidad from "@/assets/navidad/logo-edr-dorado.webp";
 import { WHATSAPP_URL, isChristmasSeason } from "@/data/church";
 import { WhatsAppIcon } from "./section-icons";
 
@@ -26,7 +27,8 @@ export function Navbar() {
   }, []);
 
   // En Navidad la portada es un cielo nocturno: arriba del todo la barra va en claro.
-  const onDark = isChristmasSeason() && !scrolled;
+  const christmas = isChristmasSeason();
+  const onDark = christmas && !scrolled;
 
   // Close mobile menu on resize to desktop
   useEffect(() => {
@@ -47,12 +49,12 @@ export function Navbar() {
         {/* Logo */}
         <a href="#inicio" className="flex items-center gap-2.5 shrink-0">
           <img
-            src={logo}
+            src={christmas ? logoNavidad : logo}
             alt="Logo El Divino Redentor"
-            className="h-11 w-11 rounded-full bg-white object-contain ring-1 ring-border"
+            className={`rounded-full object-contain ${christmas ? "h-12 w-12" : "h-11 w-11 bg-white ring-1 ring-border"}`}
           />
           <span
-            className={`hidden sm:block font-display text-lg leading-tight ${onDark ? "text-primary-foreground" : "text-primary"}`}
+            className={`font-display text-lg leading-tight ${christmas ? "" : "hidden sm:block"} ${onDark ? "text-primary-foreground" : "text-primary"}`}
           >
             El Divino Redentor
           </span>

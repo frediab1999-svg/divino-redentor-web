@@ -1,5 +1,12 @@
 import logo from "@/assets/logo-edr.png";
-import { LOCATION, WHATSAPP_URL, FACEBOOK_URL, INSTAGRAM_URL } from "@/data/church";
+import logoNavidad from "@/assets/navidad/logo-edr-dorado.webp";
+import {
+  LOCATION,
+  WHATSAPP_URL,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  isChristmasSeason,
+} from "@/data/church";
 import { MapPinIcon, WhatsAppIcon, FacebookIcon, InstagramIcon } from "./section-icons";
 
 const FOOTER_LINKS: [string, string][] = [
@@ -13,6 +20,7 @@ const FOOTER_LINKS: [string, string][] = [
 ];
 
 export function SiteFooter() {
+  const christmas = isChristmasSeason();
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="max-w-6xl mx-auto px-6 lg:px-10 py-14">
@@ -20,7 +28,11 @@ export function SiteFooter() {
           {/* Iglesia / denominación */}
           <div>
             <div className="flex items-center gap-3">
-              <img src={logo} alt="" className="h-12 w-12 rounded-full bg-white p-1" />
+              <img
+                src={christmas ? logoNavidad : logo}
+                alt=""
+                className={`h-12 w-12 rounded-full ${christmas ? "" : "bg-white p-1"}`}
+              />
               <div className="min-w-0">
                 <p className="font-display text-lg leading-tight">El Divino Redentor</p>
                 <p className="text-xs text-primary-foreground/60">Kimbilá, Izamal, Yucatán</p>
