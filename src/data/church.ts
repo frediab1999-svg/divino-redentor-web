@@ -1281,6 +1281,22 @@ export const EVENTS: ChurchEvent[] = [
   },
 ];
 
+// ─── TEMPORADA NAVIDEÑA ───────────────────────────────────────────────────────
+// Entre `from` y `to` (ambos incluidos, hora de Yucatán) el sitio usa el tema de
+// Navidad; fuera de esas fechas vuelve solo al diseño general.
+export const CHRISTMAS = {
+  from: "2026-12-01",
+  to: "2027-01-06",
+  eyebrow: "Navidad en Kimbilá",
+  message: "El amor de Dios se hace presente en el nacimiento de nuestro Salvador.",
+  invitation: "Te esperamos en la iglesia para celebrar juntos al Señor Jesucristo.",
+};
+
+export function isChristmasSeason(): boolean {
+  const today = getTodayInYucatan();
+  return today >= CHRISTMAS.from && today <= CHRISTMAS.to;
+}
+
 // ─── GALERÍA ──────────────────────────────────────────────────────────────────
 export type GalleryCategory = "culto" | "celebracion" | "comunidad" | "jovenes" | "ninos";
 
