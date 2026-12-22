@@ -146,7 +146,7 @@ Además, `publicPosition` permite mostrar un cargo alternativo (ej. "Administrac
 Definido en `src/routes/index.tsx`:
 
 1. `#inicio` — Hero (logo, bienvenida, botón de WhatsApp, guía de navegación)
-2. `#historia` — Timeline histórico
+2. (`/historia`) — Página aparte con el timeline histórico (`routes/historia.tsx`), enlazada desde el menú
 3. Estadísticas (contadores animados)
 4. `#testimonios` — Testimonios de miembros
 5. `#liderazgo` — Organizaciones y personas

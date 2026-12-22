@@ -82,6 +82,77 @@
   --gold: oklch(0.7 0.1 60);
 }
 
+/* Tema de temporada: noche de Belén. Conserva el navy del diseño general y solo
+   cambia el fondo (crema) y el dorado; al terminar las fechas de CHRISTMAS en
+   church.ts vuelve :root. */
+[data-theme="navidad"] {
+  --background: oklch(0.98 0.009 80);
+  --primary: oklch(0.285 0.075 257);
+  --primary-foreground: oklch(0.985 0.008 85);
+  --secondary: oklch(0.955 0.016 80);
+  --muted: oklch(0.955 0.016 80);
+  --accent: oklch(0.93 0.03 82);
+  --border: oklch(0.895 0.022 80);
+  --input: oklch(0.895 0.022 80);
+  --gold: oklch(0.53 0.095 72);
+  --color-gold: var(--gold);
+}
+/* Sobre azul noche el dorado se aclara; en tarjetas claras vuelve al normal. */
+[data-theme="navidad"] .bg-primary,
+[data-theme="navidad"] .christmas-hero {
+  --gold: oklch(0.87 0.085 86);
+  --color-gold: var(--gold);
+}
+[data-theme="navidad"] .bg-primary [class*="bg-card"] {
+  --gold: oklch(0.53 0.095 72);
+  --color-gold: var(--gold);
+}
+.christmas-hero { background: oklch(0.21 0.05 260); }
+/* Oscurece el cielo detrás del texto y deja encendidas las luces del pueblo. */
+.christmas-hero-veil {
+  background: linear-gradient(
+    oklch(0.2 0.06 262 / 65%),
+    oklch(0.2 0.06 262 / 45%) 60%,
+    oklch(0.2 0.06 262 / 5%) 82%
+  );
+}
+.christmas-star { filter: drop-shadow(0 0 16px var(--gold)); }
+.christmas-twinkle {
+  color: white;
+  filter: drop-shadow(0 0 2px white) drop-shadow(0 0 7px white) drop-shadow(0 0 16px oklch(0.85 0.07 240));
+}
+/* Entrada: aparece la estrella, su luz baja y la invitación se ilumina una vez.
+   El texto no se anima. Con movimiento reducido todo queda quieto y visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-twinkle { animation: christmas-twinkle 3.5s ease-in-out infinite; }
+  .christmas-star {
+    animation:
+      christmas-star-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards,
+      christmas-glow 5s ease-in-out 2.4s infinite;
+  }
+  .christmas-beam {
+    transform-origin: top;
+    animation: christmas-beam 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.2s backwards;
+  }
+  .christmas-card { animation: christmas-lit 1.6s ease-out 1.6s; }
+}
+@keyframes christmas-twinkle {
+  0%, 100% { opacity: 0.45; scale: 0.8; }
+  50% { opacity: 1; scale: 1.4; }
+}
+@keyframes christmas-star-in {
+  from { opacity: 0; scale: 0; rotate: -45deg; }
+}
+@keyframes christmas-beam {
+  from { transform: scaleY(0); }
+}
+@keyframes christmas-lit {
+  35% { box-shadow: 0 0 48px 4px oklch(0.87 0.085 86 / 45%); }
+}
+@keyframes christmas-glow {
+  50% { scale: 1.1; }
+}
+
 @layer base {
   * { border-color: var(--color-border); }
   html {

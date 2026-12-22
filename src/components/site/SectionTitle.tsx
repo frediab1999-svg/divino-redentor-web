@@ -1,3 +1,6 @@
+import { isChristmasSeason } from "@/data/church";
+import { StarIcon } from "./section-icons";
+
 type Props = { eyebrow?: string; title: string; subtitle?: string; center?: boolean };
 
 export function SectionTitle({ eyebrow, title, subtitle, center = true }: Props) {
@@ -12,7 +15,15 @@ export function SectionTitle({ eyebrow, title, subtitle, center = true }: Props)
           {subtitle}
         </p>
       )}
-      <div className={`mt-6 h-px w-16 bg-gold ${center ? "mx-auto" : ""}`} />
+      {isChristmasSeason() ? (
+        <div className={`mt-6 flex items-center gap-3 text-gold ${center ? "justify-center" : ""}`}>
+          <span className="h-px w-10 bg-gold" />
+          <StarIcon className="h-4 w-4" />
+          <span className="h-px w-10 bg-gold" />
+        </div>
+      ) : (
+        <div className={`mt-6 h-px w-16 bg-gold ${center ? "mx-auto" : ""}`} />
+      )}
     </div>
   );
 }

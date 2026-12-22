@@ -1,9 +1,17 @@
 import logo from "@/assets/logo-edr.png";
-import { LOCATION, WHATSAPP_URL, FACEBOOK_URL, INSTAGRAM_URL } from "@/data/church";
+import logoNavidad from "@/assets/navidad/logo-edr-dorado.webp";
+import {
+  LOCATION,
+  WHATSAPP_URL,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  isChristmasSeason,
+} from "@/data/church";
 import { MapPinIcon, WhatsAppIcon, FacebookIcon, InstagramIcon } from "./section-icons";
+import { SiteLink } from "./SiteLink";
 
 const FOOTER_LINKS: [string, string][] = [
-  ["#historia", "Historia"],
+  ["/historia", "Historia"],
   ["#testimonios", "Testimonios"],
   ["#liderazgo", "Liderazgo"],
   ["#ministerios", "Ministerios"],
@@ -13,6 +21,7 @@ const FOOTER_LINKS: [string, string][] = [
 ];
 
 export function SiteFooter() {
+  const christmas = isChristmasSeason();
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="max-w-6xl mx-auto px-6 lg:px-10 py-14">
@@ -20,7 +29,11 @@ export function SiteFooter() {
           {/* Iglesia / denominación */}
           <div>
             <div className="flex items-center gap-3">
-              <img src={logo} alt="" className="h-12 w-12 rounded-full bg-white p-1" />
+              <img
+                src={christmas ? logoNavidad : logo}
+                alt=""
+                className={`h-12 w-12 rounded-full ${christmas ? "" : "bg-white p-1"}`}
+              />
               <div className="min-w-0">
                 <p className="font-display text-lg leading-tight">El Divino Redentor</p>
                 <p className="text-xs text-primary-foreground/60">Kimbilá, Izamal, Yucatán</p>
@@ -36,13 +49,13 @@ export function SiteFooter() {
             <p className="text-xs uppercase tracking-[0.22em] text-gold mb-4">Navegación</p>
             <nav className="grid grid-cols-2 gap-x-6 gap-y-2.5">
               {FOOTER_LINKS.map(([href, label]) => (
-                <a
+                <SiteLink
                   key={href}
                   href={href}
                   className="text-sm text-primary-foreground/70 hover:text-gold transition-colors"
                 >
                   {label}
-                </a>
+                </SiteLink>
               ))}
             </nav>
           </div>

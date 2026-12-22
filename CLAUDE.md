@@ -108,7 +108,7 @@ Opcionales de `OrgConfig`: `bibleRefs` (base bíblica bajo la descripción) y `c
 Single-page con secciones en este orden, navegables por anchor:
 
 1. `#inicio` — Hero con logo, bienvenida y botón de WhatsApp
-2. `#historia` — Timeline histórico
+2. (Historia vive en su propia página, `/historia`: `routes/historia.tsx`)
 3. (Stats) — Estadísticas de la congregación
 4. `#testimonios` — Testimonios de miembros
 5. `#liderazgo` — Organizaciones y liderazgo
@@ -123,7 +123,7 @@ Single-page con secciones en este orden, navegables por anchor:
 - Todo dato de la iglesia va en `src/data/church.ts`, nunca hardcodeado en componentes.
 - Los componentes `ui/` son de shadcn y no se modifican directamente; extender en `site/`.
 - Estilos con clases Tailwind; tokens personalizados definidos en `styles.css` (ej. `gradient-navy`, `text-gold`).
-- No hay rutas adicionales actualmente; el sitio es una sola página.
+- Rutas: `/` (página principal) y `/historia`. Los enlaces internos usan `SiteLink`, que funciona desde ambas.
 - Las fotos de galería viven en `public/gallery/` y se enlazan con la ruta `/gallery/archivo` en `GALLERY_PHOTOS` (no se importan). Los banners de eventos, igual, en `public/events/` (1200 × 525 px, JPG) con `/events/archivo`. El logo y el hero sí van en `src/assets/` con `import`.
 
 ## Comandos

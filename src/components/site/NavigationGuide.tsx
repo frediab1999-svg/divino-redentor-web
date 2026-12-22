@@ -1,4 +1,5 @@
 import { AnimatedSection } from "./AnimatedSection";
+import { SiteLink } from "./SiteLink";
 
 type GuideItem = {
   href: string;
@@ -8,7 +9,7 @@ type GuideItem = {
 };
 
 const GUIDE_ITEMS: GuideItem[] = [
-  { href: "#historia", key: "historia", label: "Historia", desc: "Nuestros inicios y crecimiento" },
+  { href: "/historia", key: "historia", label: "Historia", desc: "Nuestros inicios y crecimiento" },
   { href: "#liderazgo", key: "liderazgo", label: "Liderazgo", desc: "Organizaciones y directivas" },
   {
     href: "#ministerios",
@@ -88,7 +89,7 @@ export function NavigationGuide() {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {GUIDE_ITEMS.map((item, i) => (
           <AnimatedSection key={item.href} delay={i * 60}>
-            <a
+            <SiteLink
               href={item.href}
               className="group flex h-full flex-col items-center gap-2 p-4 rounded-lg bg-card border border-border hover:border-primary/30 transition-colors text-center"
             >
@@ -101,7 +102,7 @@ export function NavigationGuide() {
               <span className="text-[11px] text-muted-foreground leading-tight hidden sm:block">
                 {item.desc}
               </span>
-            </a>
+            </SiteLink>
           </AnimatedSection>
         ))}
       </div>

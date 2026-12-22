@@ -173,3 +173,12 @@ export function WhatsAppIcon({ className = "h-4 w-4" }: IconProps) {
     </svg>
   );
 }
+
+// Estrella de cuatro puntas (tema de Navidad).
+export function StarIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d="M12 0C12.6 8 16 11.4 24 12C16 12.6 12.6 16 12 24C11.4 16 8 12.6 0 12C8 11.4 11.4 8 12 0Z" />
+    </svg>
+  );
+}
