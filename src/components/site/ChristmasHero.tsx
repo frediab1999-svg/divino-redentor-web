@@ -26,7 +26,6 @@ const TWINKLES_DESKTOP = [
   { left: 88, top: 12, size: 16 },
   { left: 95, top: 24, size: 12 },
   { left: 97, top: 43, size: 18 },
-  { left: 2, top: 40, size: 12 },
   { left: 47, top: 57, size: 12 },
 ];
 const TWINKLES_MOBILE = [
