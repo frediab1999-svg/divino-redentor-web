@@ -15,7 +15,7 @@ El detalle técnico de cada cambio está en `git log`.
 
 ---
 
-## 2026-12-21 — Tema navideño (en revisión, sin publicar)
+## 2026-12-21 — Tema navideño e Historia en su propia página
 
 - **Tema de temporada:** azul noche, crema y dorado (prototipo "Belén", elegido entre tres; sustituye a la primera versión en rojo vino). Solo redefine los colores en `styles.css` (`[data-theme="navidad"]`); el diseño general no cambia.
 - **Fechas automáticas:** se activa entre `from` y `to` de `CHRISTMAS` en `church.ts` (hasta el 6 de enero de 2027, hora de Yucatán) y después vuelve solo al diseño general. Los textos de la portada también están ahí.
