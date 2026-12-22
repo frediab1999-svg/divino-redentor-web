@@ -46,7 +46,8 @@ Listas de verificación rápidas. Úsalas antes de cada acción importante.
 - [ ] El cambio está revisado y aprobado.
 - [ ] Estoy en `main` y con todo fusionado (ver [WORKFLOW.md](WORKFLOW.md)).
 - [ ] `npm run lint` y `npm run build` pasan.
-- [ ] Probé el resultado con `npm run dev` (o `npm run preview`), **en escritorio y en móvil**.
+- [ ] Probé el resultado con `npm run dev`, **en escritorio y en móvil**.
+- [ ] Si es temporada navideña o está por empezar, revisé las fechas `from` y `to` de `CHRISTMAS` y los cultos que muestra la portada.
 - [ ] WhatsApp, Facebook, Instagram y el enlace de Google Maps son los reales.
 - [ ] La privacidad de las personas está respetada (`role-only` / `hidden`).
 - [ ] Estoy autenticado en Cloudflare. Si el deploy dice "Failed to fetch auth token", la sesión venció: `npx wrangler login` y repetir.

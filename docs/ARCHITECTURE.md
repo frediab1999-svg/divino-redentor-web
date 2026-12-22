@@ -4,7 +4,7 @@ Este documento explica **cómo está diseñado** el sitio de la Iglesia El Divin
 
 ## Idea central
 
-El sitio es una **landing institucional de una sola página**. Su diseño se apoya en una decisión fundamental:
+El sitio es una **landing institucional de una página principal**, más `/historia` como página aparte. Su diseño se apoya en una decisión fundamental:
 
 > **El contenido está completamente separado de la presentación.**
 
@@ -120,7 +120,7 @@ Además, `publicPosition` permite mostrar un cargo alternativo (ej. "Administrac
                           │
                           │  importa datos y helpers
                           ▼
-   src/routes/index.tsx  ──compone──▶  src/components/site/*
+   src/routes/*.tsx      ──compone──▶  src/components/site/*
    (orden de secciones)                (presentación de cada sección)
                           │                      │
                           │                      │ usan primitivas
@@ -137,7 +137,7 @@ Además, `publicPosition` permite mostrar un cargo alternativo (ej. "Administrac
 **Flujo concreto, de arriba hacia abajo:**
 
 1. `__root.tsx` define el shell HTML (SSR), el `<head>` (título, SEO, fuentes de Google) y las pantallas de error / 404.
-2. `index.tsx` define el **orden de las secciones** de la página y delega cada una a su componente en `site/`.
+2. `index.tsx` define el **orden de las secciones** de la página principal y delega cada una a su componente en `site/`; `historia.tsx` hace lo mismo con la página de Historia.
 3. Cada componente de `site/` **lee los datos** que necesita desde `church.ts` (a través de helpers) y los renderiza usando primitivas de `ui/`.
 4. Todo se pinta con los **tokens** de `styles.css`, garantizando consistencia visual.
 
@@ -180,6 +180,22 @@ Ministerio  →  Subgrupo (coro / grupo de alabanza)  →  Perfil de persona
 - El gesto "Atrás" del móvil, la tecla `Escape` y la **X** retroceden **una** capa: desde un coro se vuelve al listado de grupos, no se sale del sitio.
 - Clic en el fondo oscuro = descartar todo; al cerrar varias capas de golpe, `closeLayer(fn, n)` descarta las `n` entradas del historial para que no quede desalineado.
 - `useBodyScrollLock` mantiene un contador compartido, de modo que el scroll del `body` se libera solo cuando se cierra la última capa.
+
+### 12. Tema de temporada
+
+El tema navideño es una **capa sobre el diseño general**, no una copia del sitio:
+
+- `isChristmasSeason()` (`church.ts`) compara la fecha de Yucatán con `CHRISTMAS.from` y `CHRISTMAS.to`. Es la única condición que activa el tema.
+- `__root.tsx` pone `data-theme="navidad"` en `<html>`, y `styles.css` redefine ahí los **tokens** de color. Por eso todas las secciones cambian sin tocar sus componentes.
+- Solo cuatro piezas preguntan por la temporada: la portada (`index.tsx` elige `ChristmasHero`), el logo (`Navbar` y `SiteFooter`) y el adorno de `SectionTitle`.
+
+**Por qué así:** el servidor evalúa la fecha en cada visita, de modo que el tema termina solo, sin volver a publicar ni cambiar de rama. Además, el contenido es uno solo para las dos versiones.
+
+La portada se anima solo con CSS (estrellas, estrella de Belén y brillo de la tarjeta) y se queda quieta si el visitante pidió movimiento reducido. Las posiciones de las estrellas están en `TWINKLES_DESKTOP` y `TWINKLES_MOBILE`; al moverlas, revisar que ninguna caiga sobre el texto, sobre todo a 1024 px y en celular.
+
+### 13. Dos páginas, un solo menú
+
+Historia tiene su propia ruta para que leerla sea opcional y se pueda compartir. Menú, pie y accesos rápidos usan `SiteLink`, que resuelve `/historia` y `#seccion` desde cualquiera de las dos páginas. Un `<a href="#eventos">` normal no funcionaría desde `/historia`.
 
 ## Despliegue y SSR
 

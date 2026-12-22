@@ -12,6 +12,8 @@ El detalle técnico de cada cambio está en `git log`.
 | **Versión en inglés** | Pausada desde 2026-09-06 | Para visitantes de Estados Unidos que llegan al pueblo. Diagnóstico hecho, sin código todavía. Plan de 4 fases: 1) preparar los datos (día como número, horas en 24h, locale variable, plurales con `Intl.PluralRules`); 2) extraer ~144 textos de interfaz a un diccionario propio, sin librerías nuevas; 3) ruta `/en` con selector en el Navbar y `hreflang`; 4) traducir primero lo esencial (horarios, ubicación, contacto). Historia y testimonios, después y por alguien bilingüe de la congregación. Falta decidir el alcance y qué nombres se quedan en español (Consistorio, EFC, coros). |
 | **Rama `develop`** | En desuso | Quedó atrás de `main`. Si se retoma: `git switch develop && git merge main`. Si no, se puede borrar. |
 | **Fotos reales en los banners** | Opcional | Los banners de eventos usan fotos de Unsplash. Si la iglesia tiene fotos propias (con permiso de quienes aparecen), basta con reemplazar el archivo en `public/events/`. |
+| **Revisar el fin de la temporada** | 7 de enero de 2027 | Confirmar que el sitio volvió solo al diseño general. |
+| **`pesebre.webp` sin uso** | Opcional | `src/assets/navidad/pesebre.webp` quedó de la primera versión del tema. No se publica porque nada lo importa; se puede borrar. |
 
 ---
 
@@ -25,6 +27,10 @@ El detalle técnico de cada cambio está en `git log`.
 - **Historia en su propia página** (`/historia`), fuera de la página principal. Los enlaces internos usan `SiteLink`, que funciona desde ambas páginas.
 - **Menú:** entre 1024 y 1100 px el botón de WhatsApp se salía de la pantalla; se redujeron los espacios en ese rango.
 - **Corrección:** el estado de los eventos usa la fecha de Yucatán. Antes, desde las 6 PM el servidor daba por finalizados los eventos de esa noche.
+- **Ramas:** `version-general` guarda el sitio como estaba antes de este cambio y `version-navidad` el tema navideño (ver [WORKFLOW.md](WORKFLOW.md)).
+- **Contenido:** se comparó el texto con el de producción. Solo cambian la portada, durante la temporada, y el lugar de Historia.
+- **Publicado** en el dominio oficial (versión `494a494b`; la anterior, sin tema navideño, es `f265080c`).
+- Cómo cambiar textos y fechas, o reutilizarlo otro año: [CONTENT-GUIDE.md](CONTENT-GUIDE.md#temporada-navideña).
 
 ## 2026-12-05 — Agenda completa de diciembre
 

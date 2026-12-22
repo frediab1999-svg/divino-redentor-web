@@ -12,6 +12,9 @@ Cómo trabajar de forma ordenada en este repositorio: ramas, commits, validació
 | **`feat/*`** / **`fix/*`** | Una rama por cambio (ej. `feat/eventos-octubre`). | Se crean desde `main`, se revisan en local y se fusionan a `main` al aprobarse. |
 | **`develop`** | Rama de trabajo de la etapa de preparación. | **En desuso**: quedó atrás de `main`. Si se retoma, primero ponerla al día (`git switch develop && git merge main`). |
 
+> [!IMPORTANT]
+> **Para volver al diseño general no hay que cambiar de rama:** el tema navideño se apaga solo (ver [CONTENT-GUIDE.md](CONTENT-GUIDE.md#temporada-navideña)). No publiques `version-general` directamente: es una copia del 21 de diciembre de 2026 y borraría del sitio los eventos y cambios agregados después en `main`.
+
 > El sitio ya está publicado: el día a día es **rama `feat/*` desde `main` → revisar en local → fusionar a `main` → desplegar**.
 
 ## Primera vez: inicializar y subir

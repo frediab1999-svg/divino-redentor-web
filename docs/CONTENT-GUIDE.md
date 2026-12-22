@@ -32,13 +32,13 @@ Los textos viven dentro de cada estructura. Por ejemplo, la descripción de una 
 
 Edita solo el texto entre comillas. No cambies `id`, `icon` ni los arreglos de posiciones salvo que sepas lo que haces.
 
-El texto de bienvenida del **Hero** es la única excepción: está en `src/routes/index.tsx` (no es un dato repetible). Si necesitas cambiarlo, pídelo explícitamente.
+El texto de bienvenida del **Hero** general es la única excepción: está en `src/routes/index.tsx` (no es un dato repetible). Si necesitas cambiarlo, pídelo explícitamente. Los textos de la portada navideña sí están en `church.ts` (ver [Temporada navideña](#temporada-navideña)).
 
 ---
 
 ## Historia
 
-Sección `HISTORY_BLOCKS`. Son tres bloques (Inicios, Crecimiento, Hoy). Cada bloque tiene un `title` y un arreglo `content` con párrafos y, opcionalmente, testimonios destacados:
+Sección `HISTORY_BLOCKS`. Se muestra en su propia página, `/historia`. Son tres bloques (Inicios, Crecimiento, Hoy). Cada bloque tiene un `title` y un arreglo `content` con párrafos y, opcionalmente, testimonios destacados:
 
 ```ts
 {
@@ -358,6 +358,29 @@ Consejos para que se vea bien:
 - **`description` es obligatoria**: una o dos frases que inviten a asistir.
 - **`id`** con el formato `nombre-AAAA-MM` (ej. `reunion-consistorio-2026-10`) para no repetir ids cuando un evento se repite cada mes.
 - Para el banner, ver [IMAGES-GUIDE.md → Banners de eventos](IMAGES-GUIDE.md#banners-de-eventos).
+
+---
+
+## Temporada navideña
+
+Objeto `CHRISTMAS`. Controla cuándo se ve el tema navideño y qué dice la portada:
+
+```ts
+export const CHRISTMAS = {
+  from: "2026-12-01", // primer día con el tema
+  to: "2027-01-06", // último día con el tema
+  headline: "Nos ha nacido un Salvador",
+  invitation: "Te esperamos en la iglesia para celebrar juntos al Señor Jesucristo.",
+  cardLabel: "Estás invitado",
+};
+```
+
+- **Se activa y se apaga solo**, según la fecha de Yucatán. Al día siguiente de `to` vuelven el logo, los colores y la portada generales, sin volver a publicar.
+- **Los cultos de la portada salen de `EVENTS`**, no se escriben aquí. El próximo evento va en la tarjeta y los tres siguientes, en la fila de abajo. Un evento se queda en la portada todo su día y al siguiente lo reemplaza el que sigue. Solo cuentan los que caen hasta `to`.
+- **Para quitarlo antes de tiempo**, pon en `to` una fecha que ya pasó y publica.
+- **Para usarlo otro año**, cambia `from` y `to`, agrega los cultos de diciembre a `EVENTS` y publica.
+
+> Para ver el sitio general durante la temporada (o el navideño fuera de ella), cambia las fechas en tu computadora, revisa con `npm run dev` y regrésalas antes de guardar.
 
 ---
 

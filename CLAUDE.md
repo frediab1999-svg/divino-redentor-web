@@ -27,7 +27,8 @@ src/
 ├── lib/                 # Utilidades
 ├── routes/
 │   ├── __root.tsx       # Layout raíz
-│   └── index.tsx        # Página principal (landing de una sola página)
+│   ├── index.tsx        # Página principal
+│   └── historia.tsx     # Página de Historia (/historia)
 └── styles.css           # Estilos globales y tokens CSS
 ```
 
@@ -54,6 +55,7 @@ Todos los datos de la iglesia viven aquí. Para actualizar cualquier informació
 | `WHATSAPP_URL` | string | URL de contacto de WhatsApp |
 | `FACEBOOK_URL` | string | URL de la página oficial de Facebook |
 | `INSTAGRAM_URL` | string | URL del perfil oficial de Instagram |
+| `CHRISTMAS` | object | Temporada navideña: fechas (`from`, `to`) y textos de la portada. `isChristmasSeason()` dice si está activa |
 
 ### Modelo `Person` y visibilidad
 
@@ -83,6 +85,8 @@ Opcionales de `OrgConfig`: `bibleRefs` (base bíblica bajo la descripción) y `c
 | `Navbar` | — | Barra de navegación sticky con scroll spy |
 | `AnimatedSection` | — | Wrapper con animación de entrada por intersección |
 | `SectionTitle` | — | Encabezado de sección (eyebrow + title + subtitle) |
+| `SiteLink` | — | Enlace interno (`/historia` o `#seccion`) que funciona desde las dos páginas |
+| `ChristmasHero` | Hero | Portada navideña: reemplaza al hero general durante la temporada. Los cultos salen de `EVENTS` |
 | `NavigationGuide` | Hero | Guía visual de navegación de secciones |
 | `HistoryTimeline` | Historia | Timeline de 3 eras de la iglesia |
 | `StatsSection` | Stats | Contador animado de estadísticas |
@@ -107,7 +111,7 @@ Opcionales de `OrgConfig`: `bibleRefs` (base bíblica bajo la descripción) y `c
 
 Single-page con secciones en este orden, navegables por anchor:
 
-1. `#inicio` — Hero con logo, bienvenida y botón de WhatsApp
+1. `#inicio` — Hero con logo, bienvenida y botón de WhatsApp (en temporada navideña, `ChristmasHero`)
 2. (Historia vive en su propia página, `/historia`: `routes/historia.tsx`)
 3. (Stats) — Estadísticas de la congregación
 4. `#testimonios` — Testimonios de miembros
@@ -120,6 +124,7 @@ Single-page con secciones en este orden, navegables por anchor:
 
 ## Convenciones de desarrollo
 
+- El tema navideño es una capa sobre el diseño general (`[data-theme="navidad"]` en `styles.css`) y se apaga solo. Un cambio de diseño general debe revisarse con y sin el tema. Detalle en `docs/ARCHITECTURE.md`.
 - Todo dato de la iglesia va en `src/data/church.ts`, nunca hardcodeado en componentes.
 - Los componentes `ui/` son de shadcn y no se modifican directamente; extender en `site/`.
 - Estilos con clases Tailwind; tokens personalizados definidos en `styles.css` (ej. `gradient-navy`, `text-gold`).

@@ -12,6 +12,8 @@ Es un sitio web de una página principal más `/historia`, que presenta la infor
 
 **Secciones de la página**, en orden: Inicio · Estadísticas · Testimonios · Liderazgo · Ministerios · Eventos (franja "Nuestra semana" + eventos especiales) · Galería · Contacto.
 
+**Tema de temporada:** en Navidad el sitio cambia solo de portada, logo y colores, y después vuelve al diseño general. Las fechas están en `CHRISTMAS` (`src/data/church.ts`).
+
 ### Objetivo del sitio
 
 - **Informar** a visitantes y miembros sobre la iglesia, sus organizaciones y sus actividades.
@@ -51,7 +53,8 @@ El sitio está pensado para ser fácil de mantener: **todo el contenido vive en 
 │   ├── lib/               # Utilidades
 │   ├── routes/
 │   │   ├── __root.tsx     # Layout raíz (head, SSR shell, errores)
-│   │   └── index.tsx      # Página principal (compone todas las secciones)
+│   │   ├── index.tsx      # Página principal (compone sus secciones)
+│   │   └── historia.tsx   # Página de Historia (/historia)
 │   ├── server.ts          # Entry SSR para Cloudflare Workers
 │   └── styles.css         # Estilos globales y tokens de color
 ├── docs/                  # Documentación del proyecto (ver abajo)
@@ -100,6 +103,7 @@ Para desarrollo del día a día basta con `npm run dev`. Antes de subir cambios,
 > [!IMPORTANT]
 > - **`main`** es la rama **oficial y publicada**: lo que está aquí es lo que ven los visitantes. Se despliega desde ella.
 > - Cada cambio se hace en una rama **`feat/*`** o **`fix/*`** creada desde `main`, se revisa en local y se fusiona a `main` cuando está aprobado.
+> - **`version-general`** y **`version-navidad`** guardan el diseño común y el navideño. Son de referencia: no se publican directamente.
 > - **`develop`** ya no se usa (quedó atrás de `main`); no trabajes sobre ella sin ponerla al día primero.
 >
 > Ver [docs/WORKFLOW.md](docs/WORKFLOW.md).

@@ -14,8 +14,9 @@ public/
 
 src/assets/
 ├── logo-edr.png        # Logo de la iglesia (import)
-└── hero/
-    └── hero-cross.jpg  # Imagen de fondo del hero (import)
+├── hero/
+│   └── hero-cross.jpg  # Imagen de fondo del hero (import)
+└── navidad/            # Portada y logo de la temporada navideña (import)
 ```
 
 - **Galería → `public/gallery/`**: es la forma más sencilla. Dejas el archivo en esa carpeta y en `GALLERY_PHOTOS` (dentro de `src/data/church.ts`) pones la ruta `/gallery/nombre-archivo`. No hay que escribir `import`.
@@ -136,6 +137,18 @@ Para cambiarla:
 2. Cambia la ruta del `import`.
 
 > La imagen del hero es **decorativa**: usa `alt=""` y `aria-hidden="true"`. No le pongas alt descriptivo (sería redundante para lectores de pantalla). No cambies ese comportamiento sin motivo.
+
+### Imágenes de la portada navideña
+
+Están en `src/assets/navidad/`. Las dos primeras las importa `ChristmasHero.tsx`; el logo, `Navbar.tsx` y `SiteFooter.tsx`:
+
+| Archivo | Uso |
+|---|---|
+| `belen.webp` | Fondo en tableta y computadora |
+| `belen-movil.webp` | Fondo en celular (hasta 767 px): recorte vertical con el cielo ampliado |
+| `logo-edr-dorado.webp` | Logo rojo y dorado del menú y del pie de página |
+
+Los dos fondos salen de la misma foto de Unsplash, `photo-1530787939902-2cf0531f2148`. Si se cambia, el pueblo debe quedar **abajo** y el cielo **oscuro y despejado arriba**, porque ahí va el texto. Las estrellas no son parte de la foto: las dibuja el componente.
 
 ## Fotos de personas (liderazgo)
 
