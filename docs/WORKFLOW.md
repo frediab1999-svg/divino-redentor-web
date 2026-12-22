@@ -7,6 +7,8 @@ Cómo trabajar de forma ordenada en este repositorio: ramas, commits, validació
 | Rama | Propósito | Estado |
 |------|-----------|--------|
 | **`main`** | Versión **oficial y publicada**: es lo que se ve en https://iglesiadivinoredentorkimbila.com/. | Activa. El despliegue sale siempre de aquí. |
+| **`version-general`** | Copia del diseño general, tal como estaba publicado antes de la Navidad de 2026 (Historia dentro de la página principal). | Referencia: no se trabaja en ella. |
+| **`version-navidad`** | Tema navideño y página `/historia`. | El tema se apaga solo al pasar la fecha `to` de `CHRISTMAS` en `church.ts`. |
 | **`feat/*`** / **`fix/*`** | Una rama por cambio (ej. `feat/eventos-octubre`). | Se crean desde `main`, se revisan en local y se fusionan a `main` al aprobarse. |
 | **`develop`** | Rama de trabajo de la etapa de preparación. | **En desuso**: quedó atrás de `main`. Si se retoma, primero ponerla al día (`git switch develop && git merge main`). |
 
