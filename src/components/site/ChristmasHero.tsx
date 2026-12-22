@@ -73,7 +73,7 @@ function Twinkles({ stars, className }: { stars: typeof TWINKLES_MOBILE; classNa
       {stars.map((s, i) => (
         <span
           key={i}
-          className="christmas-twinkle absolute text-primary-foreground"
+          className="christmas-twinkle absolute"
           style={{
             left: `${s.left}%`,
             top: `${s.top}%`,
