@@ -93,19 +93,17 @@ function Twinkles({ stars, className }: { stars: typeof TWINKLES_MOBILE; classNa
 function InvitationCard({ event }: { event: ChurchEvent }) {
   const { day, month, when } = describe(event);
   return (
-    <div className="christmas-card rounded-md border border-gold/35 bg-primary-foreground/10 p-6 lining-nums backdrop-blur-md md:border-transparent md:bg-background md:text-primary md:shadow-2xl md:backdrop-blur-none lg:p-8">
+    <div className="christmas-card rounded-md border border-gold/35 bg-primary-foreground/10 p-6 lining-nums backdrop-blur-md lg:p-8">
       <p>{CHRISTMAS.cardLabel}</p>
       <time dateTime={event.date} className="mt-3 flex items-center gap-5">
-        <span className="font-display text-7xl leading-none max-md:text-gold lg:text-8xl">
-          {day}
-        </span>
+        <span className="font-display text-7xl leading-none text-gold lg:text-8xl">{day}</span>
         <span className="leading-snug">
           <span className="block">{when.toLowerCase()}</span>
           <span className="block">{month}</span>
           {event.time && <strong className="block">{formatTime(event.time)}</strong>}
         </span>
       </time>
-      <h2 className="mt-5 border-t border-gold/35 pt-4 md:border-border font-display text-2xl leading-tight lg:text-[1.75rem]">
+      <h2 className="mt-5 border-t border-gold/35 pt-4 font-display text-2xl leading-tight lg:text-[1.75rem]">
         {event.title}
       </h2>
       {event.location && <p className="mt-1.5 text-sm">{event.location}</p>}
