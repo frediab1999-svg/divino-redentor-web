@@ -11,23 +11,37 @@ import {
 import { NavigationGuide } from "./NavigationGuide";
 import { StarIcon, WhatsAppIcon } from "./section-icons";
 
-// Estrellas que parpadean sobre la foto: posición en % del cielo y tamaño en px.
-// En celular se ocultan las que caerían detrás del titular.
-const TWINKLES = [
-  { left: 4, top: 16, size: 15 },
-  { left: 13, top: 9, size: 8 },
-  { left: 27, top: 12, size: 11 },
-  { left: 39, top: 8, size: 8 },
-  { left: 49, top: 19, size: 17 },
-  { left: 57, top: 11, size: 10 },
-  { left: 61, top: 33, size: 11 },
-  { left: 54, top: 46, size: 8 },
-  { left: 68, top: 15, size: 8 },
-  { left: 88, top: 12, size: 13 },
-  { left: 95, top: 24, size: 10 },
-  { left: 97, top: 43, size: 15 },
-  { left: 2, top: 40, size: 10 },
-  { left: 47, top: 58, size: 10 },
+// Estrellas que parpadean sobre la foto: posición en % de la portada y tamaño en px.
+// Cada tamaño de pantalla tiene las suyas, en los huecos que deja el texto.
+const TWINKLES_DESKTOP = [
+  { left: 3, top: 10, size: 18 },
+  { left: 13, top: 9, size: 10 },
+  { left: 27, top: 11, size: 14 },
+  { left: 39, top: 8, size: 10 },
+  { left: 49, top: 19, size: 22 },
+  { left: 57, top: 11, size: 12 },
+  { left: 61, top: 33, size: 16 },
+  { left: 54, top: 46, size: 12 },
+  { left: 68, top: 15, size: 12 },
+  { left: 88, top: 12, size: 16 },
+  { left: 95, top: 24, size: 12 },
+  { left: 97, top: 43, size: 18 },
+  { left: 2, top: 40, size: 12 },
+  { left: 47, top: 57, size: 12 },
+];
+const TWINKLES_MOBILE = [
+  { left: 68, top: 6.5, size: 12 },
+  { left: 85, top: 8.5, size: 22 },
+  { left: 76, top: 14, size: 15 },
+  { left: 92, top: 15, size: 11 },
+  { left: 12, top: 34, size: 20 },
+  { left: 29, top: 37.5, size: 12 },
+  { left: 71, top: 33, size: 13 },
+  { left: 86, top: 36.5, size: 22 },
+  { left: 80, top: 64.5, size: 18 },
+  { left: 91, top: 70, size: 12 },
+  { left: 74, top: 75, size: 15 },
+  { left: 89, top: 78.5, size: 20 },
 ];
 
 function formatDate(date: string) {
@@ -53,21 +67,45 @@ function describe(event: ChurchEvent) {
   return { ...date, when: getEventStatus(event) === "today" ? "Hoy" : date.weekday };
 }
 
+function Twinkles({ stars, className }: { stars: typeof TWINKLES_MOBILE; className: string }) {
+  return (
+    <div aria-hidden="true" className={`absolute inset-0 -z-10 ${className}`}>
+      {stars.map((s, i) => (
+        <span
+          key={i}
+          className="christmas-twinkle absolute text-primary-foreground"
+          style={{
+            left: `${s.left}%`,
+            top: `${s.top}%`,
+            width: s.size,
+            animationDelay: `${(i * 0.67) % 3.5}s`,
+            animationDuration: `${3 + (i % 4) * 0.7}s`,
+          }}
+        >
+          <StarIcon className="w-full" />
+        </span>
+      ))}
+    </div>
+  );
+}
+
 /** Invitación al próximo culto. Al pasar la fecha, toma su lugar el siguiente. */
 function InvitationCard({ event }: { event: ChurchEvent }) {
   const { day, month, when } = describe(event);
   return (
-    <div className="christmas-card rounded-md bg-background p-6 text-primary shadow-2xl lining-nums lg:p-8">
+    <div className="christmas-card rounded-md border border-gold/35 bg-primary-foreground/10 p-6 lining-nums backdrop-blur-md md:border-transparent md:bg-background md:text-primary md:shadow-2xl md:backdrop-blur-none lg:p-8">
       <p>{CHRISTMAS.cardLabel}</p>
       <time dateTime={event.date} className="mt-3 flex items-center gap-5">
-        <span className="font-display text-7xl leading-none lg:text-8xl">{day}</span>
+        <span className="font-display text-7xl leading-none max-md:text-gold lg:text-8xl">
+          {day}
+        </span>
         <span className="leading-snug">
           <span className="block">{when.toLowerCase()}</span>
           <span className="block">{month}</span>
           {event.time && <strong className="block">{formatTime(event.time)}</strong>}
         </span>
       </time>
-      <h2 className="mt-5 border-t border-border pt-4 font-display text-2xl leading-tight lg:text-[1.75rem]">
+      <h2 className="mt-5 border-t border-gold/35 pt-4 md:border-border font-display text-2xl leading-tight lg:text-[1.75rem]">
         {event.title}
       </h2>
       {event.location && <p className="mt-1.5 text-sm">{event.location}</p>}
@@ -117,23 +155,8 @@ export function ChristmasHero() {
           />
         </picture>
         <div aria-hidden="true" className="christmas-hero-veil absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10">
-          {TWINKLES.map((s, i) => (
-            <span
-              key={i}
-              className={`christmas-twinkle absolute text-primary-foreground ${s.top < 22 && s.left < 70 ? "hidden md:block" : ""}`}
-              style={{
-                left: `${s.left}%`,
-                top: `${s.top}%`,
-                width: s.size,
-                animationDelay: `${(i * 0.67) % 3.5}s`,
-                animationDuration: `${3 + (i % 4) * 0.7}s`,
-              }}
-            >
-              <StarIcon className="w-full" />
-            </span>
-          ))}
-        </div>
+        <Twinkles stars={TWINKLES_MOBILE} className="md:hidden" />
+        <Twinkles stars={TWINKLES_DESKTOP} className="hidden md:block" />
 
         <div className="mx-auto grid w-full max-w-7xl items-center gap-x-10 px-5 md:grid-cols-[1fr_19rem] lg:grid-cols-[1fr_22rem] lg:px-6 xl:px-10">
           <div>
